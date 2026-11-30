@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常用软件 · 官方下载清单</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --text:#171a1f; --muted:#6b7280; --line:#e4e7ec;
+    --brand:#2f6df6; --brand-soft:#eef3ff; --ok:#0a7d5a; --ok-soft:#e9f7f1;
+    --warn:#a15c07; --warn-soft:#fdf3e3; --bad:#b42318; --bad-soft:#fdeceb;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1014; --card:#171a21; --text:#e7e9ee; --muted:#98a1ad; --line:#262b35;
+      --brand:#7ea6ff; --brand-soft:#1a2434; --ok:#67e0b4; --ok-soft:#12241d;
+      --warn:#f2b978; --warn-soft:#241b11; --bad:#ff9b93; --bad-soft:#2a1614; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  button,a,.chip,.gtab,.gbtn,.mcard{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 20px 70px}
+  header h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
+  header .sub{margin:0;color:var(--muted);font-size:13.5px}
+  .tools{margin:18px 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:200px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;
+    background:var(--card);color:var(--text);font-size:14px;outline:none}
+  .search:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);font-size:12.5px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  h2.sec{font-size:13px;letter-spacing:.6px;color:var(--muted);font-weight:600;margin:28px 0 12px;
+    display:flex;align-items:center;gap:9px}
+  h2.sec em{font-style:normal;color:var(--text);font-size:15px;letter-spacing:0}
+  h2.sec span.cnt{font-size:12px;color:var(--muted);font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:13px}
+  /* 网站工具：固定每行 5 个，窄屏逐级递减 */
+  .grid-web{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+  .grid-web .card{padding:13px 13px 12px;gap:7px;border-radius:12px}
+  .grid-web .logo{width:29px;height:29px;font-size:12.5px;border-radius:8px}
+  .grid-web .card .name{font-size:14px}
+  .grid-web .card .plat{font-size:11px}
+  .grid-web .card .desc{font-size:12.5px;line-height:1.5}
+  .grid-web .card .open{font-size:11px}
+  @media (max-width:1100px){ .grid-web{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:880px){ .grid-web{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:660px){ .grid-web{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:430px){ .grid-web{grid-template-columns:1fr} }
+  .card{position:relative;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+    display:flex;flex-direction:column;gap:9px;color:inherit;font:inherit}
+  .card:hover{transform:translateY(-3px);border-color:var(--brand)}
+  .card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .card .row1{display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.5px}
+  .card .name{font-size:15.5px;font-weight:650;line-height:1.3}
+  .card .plat{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .status{margin-left:auto;flex:none;font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .status.ok{background:var(--ok-soft);color:var(--ok)}
+  .status.warn{background:var(--warn-soft);color:var(--warn)}
+  .status.bad{background:var(--bad-soft);color:var(--bad)}
+  .status.blue{background:var(--brand-soft);color:var(--brand)}
+  .card .desc{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+  .card .open{font-size:12px;color:var(--brand);margin-top:auto;padding-top:2px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .gh{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.2px;
+    padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+    background:transparent;white-space:nowrap;flex:none}
+  .gh::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text);opacity:.55}
+  .card:hover .gh{border-color:var(--brand);color:var(--brand)}
+  .empty{display:none;color:var(--muted);font-size:14px;padding:36px 0;text-align:center}
+  .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+  /* 弹窗 */
+  .overlay{position:fixed;inset:0;background:rgba(9,12,18,.55);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .overlay.show{display:flex;animation:fade .16s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(620px,100%);
+    max-height:min(86vh,820px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.28);
+    animation:pop .18s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;gap:12px;align-items:center;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+  .modal-head .logo{width:40px;height:40px;font-size:16px;border-radius:11px}
+  .modal-head h3{margin:0;font-size:17px;line-height:1.3}
+  .modal-head .plat{font-size:12px;color:var(--muted)}
+  .close{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;
+    cursor:pointer;padding:4px 6px;border-radius:8px}
+  .close:hover{background:var(--brand-soft);color:var(--brand)}
+  .modal-body{padding:16px 20px;overflow:auto}
+  .kv{display:flex;gap:10px;font-size:13.5px;padding:5px 0;align-items:baseline}
+  .kv .k{color:var(--muted);min-width:64px;flex:none}
+  .kv a{color:var(--brand);text-decoration:none;word-break:break-all}
+  .kv a:hover{text-decoration:underline}
+  .modal-body h4{font-size:12.5px;letter-spacing:.5px;color:var(--muted);margin:16px 0 6px;font-weight:600}
+  .modal-body p{margin:0 0 8px;font-size:13.5px;line-height:1.7}
+  .modal-body ul{margin:6px 0 0;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.7}
+  .modal-body ul li{margin:2px 0}
+  .path{background:var(--brand-soft);color:var(--text);font-size:12.5px;padding:8px 11px;border-radius:8px;
+    margin:2px 0 6px;line-height:1.6}
+  .modal-foot{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card);
+    border-radius:0 0 16px 16px}
+  .btn{flex:1;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;
+    border:1px solid transparent;transition:.15s;text-align:center;text-decoration:none}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+  body.lock{overflow:hidden}
+
+  /* ---------- 小游戏 ---------- */
+  .game-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .gtab{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);font-size:13px;cursor:pointer;transition:.15s}
+  .gtab:hover{border-color:var(--brand);color:var(--brand)}
+  .gtab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .game-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
+    box-shadow:var(--shadow);max-width:420px}
+  .g-head{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+  .g-head b{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+  .g-head .gbtn{margin-left:auto}
+  .gbtn{padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;
+    color:var(--brand);font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+  .gbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .gbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .g-hint{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+  .lab2{font-style:normal}
+  .board2048{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+    background:#bbada0;padding:7px;border-radius:10px;width:100%;aspect-ratio:1/1;max-width:320px;
+    outline:none;touch-action:none}
+  .board2048:focus-visible{box-shadow:0 0 0 3px var(--brand-soft)}
+  .cell2048{border-radius:6px;background:rgba(238,228,218,.35);display:flex;align-items:center;
+    justify-content:center;font-weight:800;color:#776e65;font-size:26px;font-variant-numeric:tabular-nums}
+  .over2048{position:absolute;inset:0;background:rgba(250,248,245,.86);border-radius:10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:#776e65;font-weight:800;font-size:18px}
+  #snakeCanvas{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:1/1;
+    border-radius:10px;outline:none;touch-action:none}
+  #snakeCanvas:focus-visible{box-shadow:0 0 0 3px var(--brand-soft)}
+  .dpad{display:none;grid-template-areas:". up ." "left mid right" ". down .";
+    grid-template-columns:repeat(3,54px);gap:8px;justify-content:center;margin:14px auto 0}
+  .dpad button{height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;
+    color:var(--text);font-size:15px;cursor:pointer}
+  .dpad button:active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+  .dpad .up{grid-area:up} .dpad .down{grid-area:down} .dpad .left{grid-area:left} .dpad .right{grid-area:right}
+  @media (hover:none), (pointer:coarse){ .dpad{display:grid} }
+  .board-memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px}  .mcard{aspect-ratio:1/1;border:1px solid var(--line);border-radius:10px;background:transparent;
+    color:var(--muted);font-size:24px;cursor:pointer;transition:.15s;display:grid;place-items:center}
+  .mcard:hover{border-color:var(--brand)}
+  .mcard.up{background:var(--brand-soft);border-color:var(--brand);color:var(--text)}
+  .mcard.done{background:var(--ok-soft);border-color:var(--ok)}
+  .mwin{margin:10px 0 0;font-size:12.5px;color:var(--ok);font-weight:600;min-height:18px}
+  #breakoutCanvas,#tetrisCanvas{display:block;width:100%;border-radius:10px;outline:none;
+    touch-action:none;background:#12161d}
+  #breakoutCanvas{max-width:320px;height:auto;aspect-ratio:1/1}
+  #tetrisCanvas{max-width:220px;height:auto;aspect-ratio:1/2;margin:0 auto}
+  .board-sweep{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:320px}
+  .sweep-cell{aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;background:transparent;
+    color:var(--text);font-size:12px;font-weight:600;cursor:pointer;display:grid;place-items:center;padding:0}
+  .sweep-cell.open{background:var(--brand-soft);border-color:transparent;cursor:default}
+  .sweep-cell.mine{background:var(--bad-soft);color:var(--bad)}
+  .sweep-cell.flag{color:var(--warn)}
+  .board15{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px}
+  .tile15{aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;background:transparent;
+    color:var(--text);font-size:17px;font-weight:700;cursor:pointer;transition:.12s}
+  .tile15:hover{border-color:var(--brand);color:var(--brand)}
+  .tile15.blank{visibility:hidden;pointer-events:none}
+  .diff{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+  .diff .lab{font-size:11.5px;color:var(--muted);margin-right:2px}
+  .dbtn{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font-size:12px;cursor:pointer;transition:.15s}
+  .dbtn:hover{border-color:var(--brand);color:var(--brand)}
+  .dbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  @media (max-width:520px){
+    .wrap{padding:22px 14px 56px}
+    header h1{font-size:21px}
+    .grid{grid-template-columns:1fr}
+    .modal-foot{flex-direction:column-reverse}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>常用软件 · 官方下载清单</h1>
+    <p class="sub" id="sub">点卡片看它干什么用 · 「进入网站」直达官网，「返回」继续挑</p>
+  </header>
+
+  <h2 class="sec"><em>摸鱼小游戏</em><span class="cnt">点一下就能玩</span></h2>
+  <div class="game-tabs">
+    <button class="gtab on" data-g="g2048" type="button">2048</button>
+    <button class="gtab" data-g="gsnake" type="button">贪吃蛇</button>
+    <button class="gtab" data-g="gmemory" type="button">记忆翻牌</button>
+    <button class="gtab" data-g="gbreakout" type="button">打砖块</button>
+    <button class="gtab" data-g="gtetris" type="button">俄罗斯方块</button>
+    <button class="gtab" data-g="gsweep" type="button">扫雷</button>
+    <button class="gtab" data-g="gpuzzle" type="button">华容道</button>
+  </div>
+  <div class="game-panels">
+    <div class="game-panel" id="g2048">
+      <div class="g-head"><span>得分 <b id="s2048">0</b></span><span>最高 <b id="b2048">0</b></span>
+        <button class="gbtn" id="r2048" type="button">重开</button></div>
+      <div class="board2048" id="board2048" tabindex="0"></div>
+      <div class="dpad" id="dpad2048">
+        <button class="up" data-move="0" type="button" aria-label="上">▲</button>
+        <button class="left" data-move="3" type="button" aria-label="左">◀</button>
+        <button class="right" data-move="1" type="button" aria-label="右">▶</button>
+        <button class="down" data-move="2" type="button" aria-label="下">▼</button>
+      </div>
+      <p class="g-hint">点一下棋盘，方向键 / WASD 移动；手机上滑棋盘，或直接用下面的方向键</p>
+    </div>
+
+    <div class="game-panel" id="gsnake" hidden>
+      <div class="g-head"><span>得分 <b id="ssnake">0</b></span><span>最高 <b id="bsnake">0</b></span>
+        <button class="gbtn" id="rsnake" type="button">开始</button></div>
+      <div class="diff" id="diff">
+        <span class="lab">难度</span>
+        <button class="dbtn" data-ms="180" type="button">简单</button>
+        <button class="dbtn on" data-ms="130" type="button">中等</button>
+        <button class="dbtn" data-ms="90" type="button">困难</button>
+      </div>
+      <canvas id="snakeCanvas" width="320" height="320" tabindex="0"></canvas>
+      <div class="dpad" id="dpad">
+        <button class="up" data-dir="up" type="button" aria-label="上">▲</button>
+        <button class="left" data-dir="left" type="button" aria-label="左">◀</button>
+        <button class="right" data-dir="right" type="button" aria-label="右">▶</button>
+        <button class="down" data-dir="down" type="button" aria-label="下">▼</button>
+      </div>
+      <p class="g-hint">点「开始」，方向键 / WASD 转向；四面无墙，从一边出去会从另一边回来，只有撞到自己才结束</p>
+    </div>
+
+    <div class="game-panel" id="gmemory" hidden>
+      <div class="g-head"><span>步数 <b id="mmoves">0</b></span><span>配对 <b id="mpairs">0</b> / 8</span>
+        <button class="gbtn" id="rmemory" type="button">重开</button></div>
+      <div class="board-memory" id="boardMemory"></div>
+      <p class="g-hint">点两张牌，图案相同就配对成功</p>
+      <p class="mwin" id="mwin"></p>
+    </div>
+
+    <div class="game-panel" id="gbreakout" hidden>
+      <div class="g-head"><span>得分 <b id="sbrick">0</b></span><span>生命 <b id="lbrick">3</b></span>
+        <button class="gbtn" id="rbreakout" type="button">开始</button></div>
+      <canvas id="breakoutCanvas" width="320" height="320" tabindex="0"></canvas>
+      <p class="g-hint">在画布上拖动或用 ← → 移动挡板，接住球把砖块全打掉</p>
+    </div>
+
+    <div class="game-panel" id="gtetris" hidden>
+      <div class="g-head"><span>得分 <b id="stetris">0</b></span><span><i class="lab2" id="tlab2">消行</i> <b id="ltetris">0</b></span>
+        <button class="gbtn" id="rtetris" type="button">开始</button></div>
+      <div class="diff" id="tmode">
+        <span class="lab">模式</span>
+        <button class="dbtn on" data-mode="classic" type="button">经典</button>
+        <button class="dbtn" data-mode="sticky" type="button">粘连</button>
+      </div>
+      <canvas id="tetrisCanvas" width="200" height="400" tabindex="0"></canvas>
+      <div class="dpad" id="dpadTetris">
+        <button class="up" data-t="rot" type="button" aria-label="旋转">↻</button>
+        <button class="left" data-t="left" type="button" aria-label="左">◀</button>
+        <button class="right" data-t="right" type="button" aria-label="右">▶</button>
+        <button class="down" data-t="down" type="button" aria-label="下落">▼</button>
+      </div>
+      <p class="g-hint">← → 移动，↑ 旋转，↓ 加速；手机上用下面的键</p>
+    </div>
+
+    <div class="game-panel" id="gsweep" hidden>
+      <div class="g-head"><span>剩余雷 <b id="sweepMines">10</b></span>
+        <button class="gbtn" id="flagBtn" type="button">🚩 标记</button>
+        <button class="gbtn" id="rsweep" type="button">重开</button></div>
+      <div class="board-sweep" id="boardSweep"></div>
+      <p class="g-hint">点格子翻开；点「🚩 标记」切到插旗模式，再点就是标雷</p>
+    </div>
+
+    <div class="game-panel" id="gpuzzle" hidden>
+      <div class="g-head"><span>步数 <b id="puzzleMoves">0</b></span>
+        <button class="gbtn" id="rpuzzle" type="button">重开</button></div>
+      <div class="board15" id="board15"></div>
+      <p class="g-hint">点空格旁边的数字就能滑动，把 1–15 按顺序排好</p>
+    </div>
+  </div>
+
+  <div class="tools">
+    <input id="q" class="search" type="search" placeholder="搜工具名或用途：解压、卸载、权限、GMS…">
+    <div class="chip on" data-cat="全部">全部</div>
+    <div class="chip" data-cat="Windows">Windows</div>
+    <div class="chip" data-cat="Android">Android</div>
+    <div class="chip" data-cat="DSH">DSH 生态</div>
+    <div class="chip" data-cat="网站">网站工具</div>
+    <div class="chip" data-cat="刷机">刷机</div>
+    <div class="chip" data-cat="GMS">国行 GMS</div>
+  </div>
+
+  <h2 class="sec" id="h-tools"><em>工具 · 软件 · 网站</em><span class="cnt" id="c-tools"></span></h2>
+  <div id="grid" class="grid"></div>
+
+  <h2 class="sec" id="h-gms"><em>国行手机能不能开 GMS</em><span class="cnt" id="c-gms"></span></h2>
+  <p class="hint" id="hint-gms">三种情况：① 系统预置了框架，开开关 + 装 Play 商店；② 华为这种没有框架，只能容器 / microG；③ iPhone 走 Apple ID 换区，跟 GMS 无关。点卡片看各家的实际情况。</p>
+  <div id="grid-gms" class="grid"></div>
+
+  <h2 class="sec" id="h-web"><em>网站工具</em><span class="cnt" id="c-web"></span></h2>
+  <p class="hint" id="hint-web">全部浏览器打开即用，不用装东西、多数不用登录。点卡片看它干什么，弹窗里「进入网站」直接跳转。</p>
+  <div id="grid-web" class="grid grid-web"></div>
+
+  <p class="empty" id="empty">没有匹配的内容，换个词试试。</p>
+
+</div>
+
+<!-- 弹窗 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="logo" id="m-logo">?</div>
+      <div>
+        <h3 id="m-title">—</h3>
+        <div class="plat" id="m-plat">—</div>
+      </div>
+      <button class="close" id="m-close" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+    <div class="modal-foot">
+      <a class="btn primary" id="m-go" href="#" target="_blank" rel="noopener noreferrer">进入网站</a>
+      <button class="btn ghost" id="m-back">返回</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  /* ---------------- 工具 ---------------- */
+  {
+    cat:"Windows", name:"图吧工具箱", plat:"Windows · 硬件检测", logo:"图",
+    url:"https://www.tbtool.cn",
+    desc:"装机、验机必备的硬件检测工具合集，解压即用。",
+    what:[
+      "把 CPU-Z、GPU-Z、AIDA64、CrystalDiskInfo、MemTest、3DMark 等几十个硬件检测与跑分工具打包在一起，免安装、免注册，解压就能用。",
+      "适合新机验机（看是不是翻新、硬盘通电时间、内存颗粒）、二手交易前跑分、排查蓝屏与温度问题。"
+    ],
+    rows:[
+      ["官网","https://www.tbtool.cn","www.tbtool.cn"],
+      ["下载页","https://www.tbtool.cn/download/","tbtool.cn/download/（2026.08 正式版，206.91 MB）"]
+    ],
+    tips:["搜索「图吧工具箱」会蹦出一堆二次打包的下载站，夹带捆绑，只走 tbtool.cn。","官网自己说明被必应屏蔽过，打不开可以直接在地址栏输网址。"]
+  },
+  {
+    cat:"Windows", name:"nekodrop", plat:"Windows 10/11 · AirDrop 互通", logo:"ND",
+    url:"https://github.com/zheznanohana/nekodrop/releases/latest",
+    desc:"用笔记本自带网卡，让 Windows 收发苹果隔空投送。",
+    what:[
+      "让 Windows 电脑直接出现在 iPhone / iPad / Mac 的隔空投送列表里，双向传文件，对端不用装任何 App；不需要外置 USB 网卡、不需要 Mac、也不需要关安全启动或开测试模式。",
+      "同一套界面还打通了安卓互传联盟、Google Quick Share、华为分享和 LocalSend，并能把电脑当成本地中继站，把文件从一个生态转到另一个生态。"
+    ],
+    rows:[
+      ["下载","https://github.com/zheznanohana/nekodrop/releases/latest","GitHub Releases，装 nekodrop-<版本>-setup.exe"],
+      ["源码","https://github.com/zheznanohana/nekodrop","zheznanohana/nekodrop（GPL-2.0）"],
+      ["兼容性","https://github.com/zheznanohana/nekodrop/blob/main/docs/COMPATIBILITY.zh-CN.md","先查你的网卡在不在列表里"]
+    ],
+    tips:["只支持特定无线网卡：Intel AX200 / AX201 / AX210 / AX211、部分 MT7922 / MT7902 / RTL8852CE 等；高通、博通和老款 9260 不行，装之前先查兼容性表。","靠用户态驱动临时接管无线网卡，属于实验性软件；出问题从开始菜单跑「nekodrop - restore Windows Wi-Fi」就能交还原厂驱动。","安装包没有商业代码签名，SmartScreen 会拦，点「更多信息 → 仍要运行」；介意就用源码自己编。","速度确实猛：AX201 实测双向 53 MB/s，846 MB 约 16 秒，且 Wi-Fi 照常上网（并发模式）。"]
+  },
+  {
+    cat:"Windows", name:"LocalSend", plat:"全平台 · 局域网互传", logo:"LS",
+    url:"https://localsend.org/download",
+    desc:"开源跨平台互传，不联网、不过服务器，装完就能发。",
+    what:[
+      "AirDrop 的开源替代：Windows / macOS / Linux / Android / iOS 全平台都有客户端，同一 WiFi 下互相发现，点一下就把照片、视频、文档、文本发过去。",
+      "不依赖互联网、不经过任何服务器，传输走 HTTPS 加密，可以开 PIN 校验；没有账号、没有广告、没有追踪，还提供网页版直接传。"
+    ],
+    rows:[
+      ["官网","https://localsend.org","localsend.org"],
+      ["下载","https://localsend.org/download","全平台安装包（含 App Store / Play / F-Droid）"],
+      ["网页版","https://web.localsend.org/","临时用一下，不用装客户端"],
+      ["GitHub","https://github.com/localsend/localsend","localsend/localsend，Apache-2.0"]
+    ],
+    tips:["必须在同一个局域网里，跨网、走公网都不行；公司网络开了 AP 隔离也会互相看不到。","iOS 后台限制严格，传大文件时别锁屏、别切走。","想要连苹果隔空投送/安卓互传联盟，得靠 nekodrop 那类工具，LocalSend 只能跟装了 LocalSend 的设备互通。"]
+  },
+  {
+    cat:"Windows", name:"Mole", plat:"macOS / Windows · 系统清理", logo:"MO",
+    url:"https://mole.fit",
+    desc:"开源系统清理工具，清缓存、卸软件、看磁盘。",
+    what:[
+      "给系统做深度清理和体检：扫缓存、日志、临时文件、开发工具缓存（Claude Code、Codex、Cursor 这些 AI 工具的旧版本和缓存也能清）、已卸载应用的残留，还能卸载软件、分析磁盘占用、看 CPU / 内存 / GPU / 磁盘 / 电池状态。",
+      "底层是命令行的 mo，Mac 上有原生图形版；Windows 侧有 Scoop 分发的 CLI 和桌面版。清理逻辑全在本机跑，结果不上传。"
+    ],
+    rows:[
+      ["官网","https://mole.fit","mole.fit"],
+      ["GitHub","https://github.com/tw93/Mole","tw93/Mole，CLI 是 MIT 开源"],
+      ["Windows","https://mole.fit/tw/windows/blog/mole-cli-vs-windows-app","Scoop：scoop install mole"]
+    ],
+    tips:["官方只通过 GitHub、Scoop 和 mole.fit 发布；任何「基于 Mole」的第三方 App、或要你把一串编码命令粘进终端的网站，都不是它，别装。","mo clean 默认会清空废纸篓，想保留就在 whitelist 里勾上 Trash，也能顺手保护不想被清的缓存。","命令行版 MIT 免费；Mac 的图形版是 19 美元的商业软件，注意区分。"]
+  },
+  {
+    cat:"Windows", name:"Motrix", plat:"Windows / macOS / Linux · 下载器", logo:"MX",
+    url:"https://github.com/agalwood/Motrix/releases/latest",
+    desc:"开源下载器，HTTP、BT、磁力通吃，界面干净无广告。",
+    what:[
+      "基于 aria2 的图形下载管理器：HTTP / FTP、BitTorrent、磁力链接都能下，支持多线程、限速、同时任务数、断点续传，浏览器扩展能把网页下载任务接管过来。",
+      "跨 Windows / macOS / Linux，有原生 x64 与 ARM64 包；还能跑成 Docker 服务端，或者装在群晖上挂机下载。"
+    ],
+    rows:[
+      ["下载","https://github.com/agalwood/Motrix/releases/latest","Releases，当前 2.4.8（2026-11-27）"],
+      ["源码","https://github.com/agalwood/Motrix","agalwood/Motrix，MIT 开源"],
+      ["官网","https://motrix.app","motrix.app（打不开就用 GitHub）"]
+    ],
+    tips:["Windows 安装包没有签名，SmartScreen 会拦，点「更多信息 → 仍要运行」；只从官方 Release 下，别用第三方下载站。","2.x 引擎用 SQLite schema 6，升级前先备份 profile 和已下载文件，旧引擎打不开新库、回退要先有备份。","只下种子/磁力请自己注意资源合法性，这类工具本身不提供内容。"]
+  },
+  {
+    cat:"Windows", name:"7-Zip", plat:"Windows · 压缩解压", logo:"7z",
+    url:"https://www.7-zip.org",
+    desc:"免费开源的压缩解压工具，压缩率高，格式支持最全。",
+    what:[
+      "高压缩率的文件归档工具，7z 格式比 ZIP 小一截；解压几乎通吃：zip / rar / 7z / tar / iso / wim / dmg / rpm 等几十种。",
+      "免费开源、无广告无捆绑，装完右键菜单直接压缩解压，是 Windows 上最稳的默认选择。"
+    ],
+    rows:[
+      ["官网","https://www.7-zip.org","www.7-zip.org（当前 26.06）"],
+      ["下载页","https://www.7-zip.org/download.html","7-zip.org/download.html（x64 约 1.6 MB）"],
+      ["中文页","https://sparanoid.com/lab/7z/","sparanoid.com/lab/7z（官方镜像）"]
+    ],
+    tips:["7-zip.com、7zip.cn 都不是官方，常见套壳或者夹带。","安装包实际由 GitHub 的 ip7z/7zip Releases 分发，看到 GitHub 域名不用怀疑。"]
+  },
+  {
+    cat:"Windows", name:"Geek Uninstaller", plat:"Windows · 卸载清理", logo:"G",
+    url:"https://geekuninstaller.com",
+    desc:"卸载软件并清残留，能强制卸载卸不掉的程序。",
+    what:[
+      "比 Windows 自带卸载更彻底：卸完自动扫残留的文件、注册表项，还能强制卸载安装损坏、控制面板里点不动的程序。",
+      "单文件绿色版，不用安装，放 U 盘里也能用；支持卸载微软商店应用，界面有多语言包括简体中文。"
+    ],
+    rows:[
+      ["官网","https://geekuninstaller.com","geekuninstaller.com"],
+      ["下载页","https://geekuninstaller.com/download","geekuninstaller.com/download"]
+    ],
+    tips:["页面上方的 Pro 推广会跳到 crystalidea.com 的付费「Uninstall Tool」，不是这个免费版，别点错。","卸载系统组件前先确认，强制删除注册表项有风险。"]
+  },
+  {
+    cat:"Android", name:"Shizuku", plat:"Android 11+ · 权限提升", logo:"S",
+    url:"https://shizuku.rikka.app",
+    desc:"让普通 App 借 ADB 权限调用系统 API，免 Root。",
+    what:[
+      "把 ADB 的权限借给其他 App 用，让它们能调系统级 API（冻结应用、改设置、装卸载应用等），不用 Root 也不用连电脑。",
+      "很多「免 Root 神器」背后都是它在供权限，比如冰箱、App Ops、部分文件管理器。"
+    ],
+    rows:[
+      ["官网","https://shizuku.rikka.app","shizuku.rikka.app"],
+      ["下载页","https://shizuku.rikka.app/download/","四个渠道：Google Play / GitHub / 酷安 / IzzyOnDroid"]
+    ],
+    tips:["Android 11 及以上可以直接用「无线调试」配对激活，不必接电脑；更老的系统要一次 adb 命令。","这是系统级权限，只装官方来源的包，别用第三方修改版。"]
+  },
+  {
+    cat:"Android", name:"MT 管理器", plat:"Android · 文件管理 / 逆向", logo:"MT",
+    url:"https://mt.cc",
+    desc:"双窗口文件管理 + APK 反编译编辑，玩机常用。",
+    what:[
+      "安卓上的文件管理器加强版：双窗口同时看两个目录，复制移动很顺手；还能直接打开 APK 改资源、改 smali、重新签名。",
+      "平时当高级文件管理器用（压缩包、文本编辑、FTP、root 目录），折腾应用时当反编译工具用。"
+    ],
+    rows:[
+      ["官网","https://mt.cc","mt.cc（mt2.cn 会跳到这里）"],
+      ["下载页","https://mt.cc/download/","mt.cc/download/"]
+    ],
+    tips:["开发方是南京州游网络科技，官网和 bbs.binmt.cc 论坛是唯一正规来源。","VIP 功能付费；网上「破解版」常被植入，这类带文件权限的工具尤其别乱装。"]
+  },
+  {
+    cat:"Android", name:"肉呆去广告", plat:"Android · 去系统广告（免 root）", logo:"肉",
+    url:"https://rddmwmddr.github.io/android-ad-cleaner/",
+    desc:"一键关掉国产安卓的开屏广告、热搜和营销推送。",
+    what:[
+      "用开发者选项 + ADB（数据线或无线调试）去拨动系统和 App 自带的开关，把国产系统里的开屏广告、热搜榜、负一屏资讯、应用商店推广位、营销推送、快应用跳转关掉。",
+      "不 root、不解锁、不刷机，系统更新和保修照旧；执行前会存快照，每一项都能单独还原。分手机版和电脑版（Windows / Mac），也支持把需求丢给能操作电脑的 AI 来跑。"
+    ],
+    rows:[
+      ["官网","https://rddmwmddr.github.io/android-ad-cleaner/","项目文档站，含下载与图文教程"],
+      ["GitHub","https://github.com/rddmwmddr/android-ad-cleaner","rddmwmddr/android-ad-cleaner（MIT）"],
+      ["下载","https://github.com/rddmwmddr/android-ad-cleaner/releases","Releases，国内走 Gitee"]
+    ],
+    tips:["机型脚本覆盖有限：目前真机验证过的只有 OPPO / 一加 / 荣耀 / vivo / 小米的部分机型；表里没有的机型只能处理营销通知、快应用和广告组件，可以提 issue 求适配。","小米 / Redmi 要额外打开「USB 调试（安全设置）」，需要插 SIM 卡并登录小米账号。","Windows 安装包没有签名，SmartScreen 会拦；用便携版 zip 的话可能被判「来自网络」，右键属性里勾「解除锁定」再解压。","第三方 App 自己的开屏广告不在它范围内，只能管系统层和厂商应用。"]
+  },
+  {
+    cat:"Android", name:"PureHub", plat:"Android + Web · 26 合 1 工具集", logo:"PH",
+    url:"https://hub.blissbiovn.com/en",
+    desc:"26 个小工具塞进一个 App，无广告、离线优先。",
+    what:[
+      "把平时要装一堆 App 的单用途小工具收进一个界面里：习惯打卡、番茄钟、呼吸训练、二维码生成、OCR 识别、记账、水平仪与尺子、扬声器除尘、Wi-Fi 分析、密码库、壁纸更换等等，一共 26 个，外加一个社区模块。",
+      "Android 原生（Kotlin + Jetpack Compose）+ React 写的 PWA，离线优先，无广告、不追踪，MIT 开源。"
+    ],
+    rows:[
+      ["官网","https://hub.blissbiovn.com/en","hub.blissbiovn.com（PWA 直接能用）"],
+      ["GitHub","https://github.com/shoyrulove-dev/PureHub","shoyrulove-dev/PureHub（MIT）"],
+      ["下载","https://github.com/shoyrulove-dev/PureHub/releases","Android 预览包走 Releases"]
+    ],
+    tips:["还在 beta（1.0.0-beta.x），功能会变，装之前接受这点。","官方下载只有 GitHub Releases 和网页版；F-Droid 发布已停止，商店里同名的「PureHub 音乐播放器」是另一个 App，不是它。","官网域名是 hub.blissbiovn.com，不是 purehub 系列域名，搜的时候容易点错。","OCR 语言包按需下载，目前有英文、越南文、简体中文。"]
+  },
+  {
+    cat:"Android", name:"Median 浏览器", plat:"Android · 约 300 KB 轻量浏览器", logo:"MD",
+    url:"https://github.com/bi-box/Median/releases",
+    desc:"只有 300 KB 的浏览器，广告过滤、密码库、脚本全内置。",
+    what:[
+      "网页渲染直接交给设备自带的 Android System WebView，不打包私有内核，所以安装包只有 300 KB 左右，启动和内存占用都很轻。",
+      "功能却没省：ABP / hosts 广告过滤（支持订阅和逐站点开关）、本机加密密码库（Android Keystore + AES-GCM，可自动填充）、用户脚本（兼容 GM / GM4 API）、下载中心与离线阅读、独立隐私窗口。"
+    ],
+    rows:[
+      ["下载","https://github.com/bi-box/Median/releases","当前 2.4.0，单 APK，Android 8.0+"],
+      ["GitHub","https://github.com/bi-box/Median","bi-box/Median（GPL-3.0）"],
+      ["社区","https://t.me/MedianBeta","Telegram，版本试用与反馈"]
+    ],
+    tips:["没有广告、分析、崩溃遥测 SDK，书签/历史/密码/脚本默认只存本机，也没有开发者服务器做同步。","网页兼容性和安全补丁取决于系统的 System WebView，记得保持系统和 WebView 更新，否则等于用旧内核上网。","包名 com.xinyv.median.compat，覆盖升级要求同签名；从别的渠道装过测试包要先卸载（会清数据，先导出备份）。","隐私窗口只是隔离本机浏览数据，不是 VPN，不提供匿名。"]
+  },
+  {
+    cat:"Android", name:"microG", plat:"Android · 需 ROM 支持", logo:"mG",
+    url:"https://github.com/microg/GmsCore/releases/latest",
+    desc:"开源的 Google 服务替代，给没有 GMS 的系统补功能。",
+    what:[
+      "用开源代码重新实现 Google Play 服务（GmsCore），提供定位、账号登录、推送、地图等基础能力，不把数据交给 Google。",
+      "主要给刷了 LineageOS for microG 的自订 ROM、以及没有 GMS 的华为设备用，省电、省内存，老机复活效果明显。"
+    ],
+    rows:[
+      ["项目","https://github.com/microg","github.com/microg（microg.org 会跳到这里）"],
+      ["下载页","https://github.com/microg/GmsCore/releases/latest","v0.3.18.252432（2026-11-12）"]
+    ],
+    tips:["系统必须支持「签名伪装 signature spoofing」，否则装上也拿不到权限，一般要 LineageOS for microG 这类构建。","华为 EMUI / HarmonyOS 原厂系统用文件名带 -hw 的那两个包。","和 GApps 不能共存，二选一。"]
+  },
+  {
+    cat:"DSH", name:"DSH Go", plat:"Android / iOS / 鸿蒙", logo:"Go",
+    url:"https://go.dshtui.com/download",
+    desc:"DeepSeek Harness 的手机客户端，本机跑也能遥控电脑。",
+    what:[
+      "把 DeepSeek Harness 装进口袋：App 里内置 Linux 环境，手机本机就能跑 DSH，不用 Root、不用 Termux；也能通过 SSH 连电脑上的 DSH 接着用同一段对话。",
+      "支持模型切换、图片输入、语音、工具审批、手机操控（看屏、点按）、对话分享与回放。"
+    ],
+    rows:[
+      ["官网","https://go.dshtui.com/download","go.dshtui.com/download（GitHub / Cloudflare 两条线路）"],
+      ["GitHub","https://github.com/ccch1mneyyy/dsh-Go/releases/latest","1.5.0 · arm64 APK 222.7 MB"]
+    ],
+    tips:["只下 dsh-go-1.5.0-arm64.apk；update.json、SHA256SUMS、*.dshdelta 是给自动更新用的，Source code 也不是安装包。","SHA-256：705a2e432afd51dbd51b26b49d117020a1801c06de17ce3b5fc1612acf112c97，下完可以用 certutil 核对。","装过签名不同的旧测试包要先卸载，卸载会清空对话和运行环境。","iOS 只有未签名 ipa，需要自己签名；鸿蒙只有未签名 hap。"]
+  },
+  {
+    cat:"DSH", name:"dsh-TUI", plat:"Windows / macOS / Linux", logo:"TUI",
+    url:"https://dshtui.com",
+    desc:"DSH 的终端界面，流式输出 + 状态行，电脑上用。",
+    what:[
+      "给 DeepSeek Harness 补上终端界面：Claude Code 风格的全屏 TUI，流式 Markdown、工具卡、上下文进度条、TPS 仪表、时间回溯（rewind / fork）。",
+      "纯插件挂载，不改 DSH 核心，卸载不留补丁；配手机上的 DSH Go 正好手机电脑一套。"
+    ],
+    rows:[
+      ["官网","https://dshtui.com","dshtui.com"],
+      ["整合包","https://dshtui.com/downloads/dsh-tui-setup.zip","解压后跑 install.bat / install.sh，自动配环境"],
+      ["GitHub","https://github.com/ccch1mneyyy/dsh-TUI","ccch1mneyyy/dsh-TUI"]
+    ],
+    tips:["手动装要 Node.js ^22.19 或 ≥24、pnpm 11+，然后 npm i -g @deepseek-ai/dsh @deepseek-harness-tui/dsh-tui。","运行模型需要 DEEPSEEK_API_KEY。"]
+  },
+  {
+    cat:"刷机", name:"GApps（谷歌服务包）", plat:"刷了 AOSP / LineageOS 的机器", logo:"GS",
+    url:"https://wiki.lineageos.org/gapps/",
+    desc:"给自订 ROM 装 Google 服务的官方推荐入口。",
+    what:[
+      "GMS 没有官方单独安装包，Google 只随系统镜像分发。要给刷了 LineageOS 这类自订 ROM 的机器装 Google 服务，只能用社区打包的 GApps zip，通过 recovery 刷入。",
+      "LineageOS 文档推荐 MindTheGapps，按 Android 版本和架构分；想要「只装 Play 服务和商店」可以用 NikGapps 的 Core 包；老机（Android 11 以下）还有 OpenGApps。"
+    ],
+    rows:[
+      ["MindTheGapps","https://wiki.lineageos.org/gapps/","LineageOS 官方推荐，覆盖 Android 11–17"],
+      ["NikGapps","https://nikgapps.com/downloads","包型可选 Core / Basic / Omni / Stock / Full"],
+      ["OpenGApps","https://opengapps.org","只到 Android 11，多年未更新，仅老机用"]
+    ],
+    tips:["必须刷完 ROM 立刻刷 GApps，不能先进系统；进过系统就得恢复出厂重来。","只能靠 recovery 刷 zip，装 APK 无效，因为 Play 服务要进 /system。","和 microG 二选一。国行原厂系统刷不进去，走厂商的「谷歌基础服务」开关。"]
+  },
+
+  /* ---------------- 网站工具 ---------------- */
+  {
+    cat:"网站", name:"MikuTools", plat:"综合工具箱 · 145+ 工具", logo:"MK",
+    url:"https://tools.miku.ac",
+    desc:"一个网站塞了上百个小工具，免登录开箱即用。",
+    what:[
+      "145+ 个在线小工具打包在一个站里：AI 抠图 / 放大 / 生图、PDF 拆分合并、图片格式转换、视频下载、文本处理、日语假名转换之类，大部分点开就能用。",
+      "好处是不用为一件小事去搜一个陌生网站，界面中文、无广告，找冷门工具特别快。"
+    ],
+    rows:[["官网","https://tools.miku.ac","tools.miku.ac"]],
+    tips:["AI 类工具要登录领免费积分，用完要充值。","个别工具会跳第三方站，注意别被引导装客户端。"]
+  },
+  {
+    cat:"网站", name:"IT-Tools", plat:"开发者工具 · 90+", logo:"IT",
+    url:"https://it-tools.tech",
+    desc:"哈希、编码、时间戳、JWT，全在前端本地算。",
+    what:[
+      "开发者日常的高频小工具：哈希计算、Base64 / URL 编码、UUID 生成、时间戳转换、JWT 解析、正则测试、颜色换算、进制转换。",
+      "所有计算都在浏览器本地完成，密钥、令牌这类东西不会离开你的电脑。"
+    ],
+    rows:[
+      ["官网","https://it-tools.tech","it-tools.tech"],
+      ["源码","https://github.com/CorentinTh/it-tools","GitHub，开源可自建"]
+    ],
+    tips:["开源项目，可以自己部署到内网，团队用着更放心。","功能靠前端实现，断网也能用大部分。"]
+  },
+  {
+    cat:"网站", name:"菜鸟工具", plat:"编程入门 · 常用小工具", logo:"菜",
+    url:"https://c.runoob.com",
+    desc:"正则、JSON、编码、颜色转换，中文教程配套。",
+    what:[
+      "老牌中文工具站，跟菜鸟教程配套：正则测试、JSON 格式化、URL 编码、时间戳、颜色转换、进制转换，还有一堆在线编译器和速查表。",
+      "适合边学边查，工具旁边基本都有说明。"
+    ],
+    rows:[["官网","https://c.runoob.com","c.runoob.com"]],
+    tips:["界面偏旧，但胜在稳定、无广告、不用注册。"]
+  },
+  {
+    cat:"网站", name:"iLovePDF", plat:"PDF · 转换处理", logo:"iP",
+    url:"https://www.ilovepdf.com/zh-cn",
+    desc:"PDF 合并拆分压缩转换，一套流程走完。",
+    what:[
+      "PDF 的一站式处理：合并、拆分、压缩、转 Word / Excel / PPT / 图片、加水印、加密码、OCR。",
+      "免费额度按文件大小和次数限制，日常小文件够用。"
+    ],
+    rows:[["官网","https://www.ilovepdf.com/zh-cn","ilovepdf.com/zh-cn"]],
+    tips:["文件会传到它的服务器处理，涉密或合同类别上传，改用 Stirling PDF 自建。","超出免费额度会引导订阅，看清再点。"]
+  },
+  {
+    cat:"网站", name:"Stirling PDF", plat:"PDF · 开源可自建", logo:"SP",
+    url:"https://stirling.com",
+    desc:"开源 PDF 全家桶，能自己部署，文件不出内网。",
+    what:[
+      "功能比多数商用站更全的 PDF 工具：合并拆分、压缩、格式转换、OCR、签名、涂黑、加水印、比较差异。",
+      "开源、可 Docker 自建，适合处理不能外传的文件。"
+    ],
+    rows:[
+      ["官网","https://stirling.com","stirling.com"],
+      ["源码","https://github.com/Stirling-Tools/Stirling-PDF","GitHub，开源"]
+    ],
+    tips:["公开演示站点是给大家试用的，别传敏感文件。","自建大约一条 docker run，内网用最省心。"]
+  },
+  {
+    cat:"网站", name:"PDF24", plat:"PDF · 免费无水印", logo:"24",
+    url:"https://www.pdf24.org/zh",
+    desc:"德国老牌，30+ 功能全免费且不加水印。",
+    what:[
+      "合并、拆分、压缩、转 Office、OCR、修复、签章、PDF 转图片，覆盖日常几乎所有 PDF 操作，免费且导出的文件不带水印。",
+      "另外有离线版客户端，可以完全本地处理。"
+    ],
+    rows:[["官网","https://www.pdf24.org/zh","pdf24.org/zh"]],
+    tips:["在线版同样上传文件，敏感文件用它的离线客户端。","页面广告多，认准 pdf24.org 域名，别点下载站的按钮。"]
+  },
+  {
+    cat:"网站", name:"Squoosh", plat:"图片 · 本地压缩", logo:"SQ",
+    url:"https://squoosh.app",
+    desc:"Google 出的压图工具，本地跑、能对比画质。",
+    what:[
+      "把图片压到指定大小，实时左右对比画质，支持转 WebP / AVIF / JPEG XL 这些新格式。",
+      "压缩全程在浏览器本地完成，图片不上传。"
+    ],
+    rows:[["官网","https://squoosh.app","squoosh.app"]],
+    tips:["Google 已经把它归档，但站点还能用，功能也够。","做网页素材时用它调质量最直观。"]
+  },
+  {
+    cat:"网站", name:"TinyPNG", plat:"图片 · 智能压缩", logo:"TP",
+    url:"https://tinypng.com",
+    desc:"PNG / JPG 智能压缩，画质几乎看不出差别。",
+    what:[
+      "把 PNG、JPG 压到原来的一半甚至更小，肉眼看不出差别，适合网页图片和 App 素材。",
+      "支持批量拖拽，一次 20 张。"
+    ],
+    rows:[["官网","https://tinypng.com","tinypng.com"]],
+    tips:["免费版单文件有大小上限，超出要付费。","图片会上传，隐私图别用。"]
+  },
+  {
+    cat:"网站", name:"remove.bg", plat:"图片 · 一键抠图", logo:"RB",
+    url:"https://www.remove.bg/zh",
+    desc:"自动去背景，头发丝边缘处理得很干净。",
+    what:[
+      "上传图片自动抠掉背景，输出透明 PNG，处理人像、商品图的边缘效果比手动套索快得多。",
+      "也能换背景色、批量处理（付费）。"
+    ],
+    rows:[["官网","https://www.remove.bg/zh","remove.bg/zh"]],
+    tips:["免费只给低分辨率结果，高清要付费或用积分。","替代品：MikuTools 里的 AI 抠图、本地跑的 rembg。"]
+  },
+  {
+    cat:"网站", name:"Photopea", plat:"图片 · 网页版 PS", logo:"PP",
+    url:"https://www.photopea.com",
+    desc:"浏览器里的 Photoshop，能直接开 PSD。",
+    what:[
+      "界面和快捷键几乎照搬 Photoshop，支持 PSD、AI、Sketch、XCF 等格式，图层、蒙版、滤镜、钢笔工具都有。",
+      "临时要改个图又不想装几百兆软件时最合适。"
+    ],
+    rows:[["官网","https://www.photopea.com","photopea.com"]],
+    tips:["免费版带广告，文件默认在本地处理，不会上传。","复杂排版和印刷级需求还是回桌面版 PS。"]
+  },
+  {
+    cat:"网站", name:"白描网页版", plat:"OCR · 文字公式表格", logo:"白",
+    url:"https://web.baimiaoapp.com",
+    desc:"图片、扫描 PDF 转文字，公式表格也能认。",
+    what:[
+      "OCR 识别工具：图片文字提取、数学公式识别、表格识别、扫描 PDF 转文本，网页版不挑设备。",
+      "识别完可以导出 txt、docx、md，也能直接复制。"
+    ],
+    rows:[["官网","https://web.baimiaoapp.com","web.baimiaoapp.com"]],
+    tips:["免费有次数限制，公式和表格识别更耗额度。","合同、证件类别上传到在线 OCR。"]
+  },
+  {
+    cat:"网站", name:"PearOCR", plat:"OCR · 纯本地", logo:"PR",
+    url:"https://pearocr.com",
+    desc:"本地跑的 OCR，图片不上传服务器。",
+    what:[
+      "纯前端 OCR，模型在浏览器里跑，图片不离开本机；支持批量识别、导出文本和 PDF。",
+      "处理扫描件、截图里的文字很方便，隐私上最放心。"
+    ],
+    rows:[["官网","https://pearocr.com","pearocr.com"]],
+    tips:["首次打开要下模型，慢一点，之后有缓存。","复杂排版和手写体识别率一般。"]
+  },
+  {
+    cat:"网站", name:"CloudConvert", plat:"格式转换 · 200+", logo:"CC",
+    url:"https://cloudconvert.com",
+    desc:"文档、图片、音频、视频、电子书全家桶转换。",
+    what:[
+      "200 多种格式互转：Word 转 PDF、MP4 转 GIF、FLAC 转 MP3、EPUB 转 MOBI，基本你能想到的组合它都支持。",
+      "可以调分辨率、码率、编码参数，也能批量打包。"
+    ],
+    rows:[["官网","https://cloudconvert.com","cloudconvert.com"]],
+    tips:["免费每天有转换分钟数限制，大视频很容易用完。","文件上传到它服务器，敏感内容自己衡量。"]
+  },
+  {
+    cat:"网站", name:"Excalidraw", plat:"绘图 · 手绘风白板", logo:"EX",
+    url:"https://excalidraw.com",
+    desc:"手绘风格白板，画架构图和流程图很出片。",
+    what:[
+      "手绘线条风格的白板工具，拖几个框连几条线就能画架构图、时序图、示意图，配色和字号自动协调。",
+      "支持多人协作、导出 PNG / SVG，也能嵌到 Notion、语雀里。"
+    ],
+    rows:[
+      ["官网","https://excalidraw.com","excalidraw.com"],
+      ["源码","https://github.com/excalidraw/excalidraw","GitHub，开源"]
+    ],
+    tips:["不登录也能画，本地保存；要跨设备同步再建账号。","开源可自建，硅谷团队常用它替代 Visio。"]
+  },
+  {
+    cat:"网站", name:"draw.io", plat:"绘图 · 流程图 UML", logo:"dJ",
+    url:"https://app.diagrams.net",
+    desc:"专业流程图 / UML / 网络拓扑，免注册。",
+    what:[
+      "老牌绘图工具：流程图、UML、ER 图、网络拓扑、泳道图，形状库极全，还能连数据库反向生成表结构图。",
+      "文件可以存本地、Google Drive、OneDrive，不强制登录。"
+    ],
+    rows:[
+      ["官网","https://app.diagrams.net","app.diagrams.net"],
+      ["源码","https://github.com/jgraph/drawio","GitHub，开源"]
+    ],
+    tips:["导出 SVG / PNG / PDF 都免费，也没有水印。","有桌面版，断网也能用。"]
+  },
+  {
+    cat:"网站", name:"ProcessOn", plat:"绘图 · 国内协作", logo:"PO",
+    url:"https://www.processon.com",
+    desc:"在线流程图、思维导图，模板多、中文顺手。",
+    what:[
+      "国内的在线作图平台：流程图、思维导图、原型图、UML，模板库很大，团队协作和评论方便。",
+      "适合写方案、做汇报时快速出图。"
+    ],
+    rows:[["官网","https://www.processon.com","processon.com"]],
+    tips:["免费版有文件数量和协作人数限制。","只做个人临时图，Excalidraw 更快、更不受限。"]
+  },
+  {
+    cat:"网站", name:"Canva 可画", plat:"设计 · 海报 PPT", logo:"CV",
+    url:"https://www.canva.cn",
+    desc:"模板拖拽出图，海报、封面、PPT 都有。",
+    what:[
+      "海量模板套着改：海报、公众号封面、简历、PPT、短视频封面，改字换图就能出成品。",
+      "不会设计也能做出整齐的版面，中文模板更新快。"
+    ],
+    rows:[["官网","https://www.canva.cn","canva.cn（国内版）"]],
+    tips:["部分模板和素材是会员专属，导出前看清角标。","商业用途注意素材授权范围。"]
+  },
+  {
+    cat:"网站", name:"iconfont", plat:"素材 · 矢量图标", logo:"if",
+    url:"https://www.iconfont.cn",
+    desc:"阿里矢量图标库，百万图标可改色打包。",
+    what:[
+      "国内最大的矢量图标库，按关键词搜图标，能改颜色、调大小、批量加入项目后一次下载，格式有 SVG / PNG / 字体。",
+      "做 PPT、做网页、画原型都能用上。"
+    ],
+    rows:[["官网","https://www.iconfont.cn","iconfont.cn"]],
+    tips:["下载前看清图标的授权说明，商用要看作者标注。","同类：Feather、Lucide（更统一但数量少）。"]
+  },
+  {
+    cat:"网站", name:"Coolors", plat:"设计 · 配色", logo:"CL",
+    url:"https://coolors.co",
+    desc:"按空格换一套配色，直接抄色值。",
+    what:[
+      "配色方案生成器：按空格不断换组合，锁住喜欢的颜色再生成其余的，最后导出 HEX / RGB / CSS。",
+      "还有从图片提取配色、检查对比度这些实用功能。"
+    ],
+    rows:[["官网","https://coolors.co","coolors.co"]],
+    tips:["免费版一次只能存少量调色板。","做 PPT 和网页时先来这里定色，比凭感觉挑稳。"]
+  },
+  {
+    cat:"网站", name:"Regex101", plat:"开发 · 正则调试", logo:"R1",
+    url:"https://regex101.com",
+    desc:"正则实时高亮，逐段解释每个符号。",
+    what:[
+      "粘贴正则和测试文本，实时高亮匹配结果，右侧逐条解释每个捕获组和量词的意思，还给出性能提示。",
+      "支持 PCRE、JavaScript、Python、Go、Java 等多种引擎方言。"
+    ],
+    rows:[["官网","https://regex101.com","regex101.com"]],
+    tips:["写正则别硬猜，在这里试完再贴进代码。","注意切换引擎，写法在 JS 和 PCRE 里不完全一样。"]
+  },
+  {
+    cat:"网站", name:"CyberChef", plat:"开发 · 编码加密", logo:"Cy",
+    url:"https://gchq.github.io/CyberChef",
+    desc:"编码、加密、哈希的瑞士军刀，全本地运算。",
+    what:[
+      "英国 GCHQ 开源的数据处理工具，把 Base64、URL 编码、AES、RSA、哈希、时间戳、gzip 等上百个操作拖成一条流水线，输入输出实时预览。",
+      "排查乱码、解混淆、验证签名时特别省事。"
+    ],
+    rows:[
+      ["官网","https://gchq.github.io/CyberChef","gchq.github.io/CyberChef"],
+      ["源码","https://github.com/gchq/CyberChef","GitHub，开源"]
+    ],
+    tips:["全部在浏览器本地计算，敏感数据也敢放。","可下载离线版，内网排查问题很方便。"]
+  },
+  {
+    cat:"网站", name:"JSON.cn", plat:"开发 · JSON 格式化", logo:"JN",
+    url:"https://www.json.cn",
+    desc:"JSON 格式化、校验、压缩，接口调试常备。",
+    what:[
+      "粘贴一段 JSON，自动格式化、标出语法错误位置、折叠层级，也能压缩成一行或转成 XML / YAML。",
+      "调接口、看日志时最常用的一步。"
+    ],
+    rows:[["官网","https://www.json.cn","json.cn"]],
+    tips:["大文件（几十 MB）浏览器会卡，改用命令行 jq。","关掉页面内容就没了，重要数据自己存一份。"]
+  },
+  {
+    cat:"网站", name:"Can I use", plat:"开发 · 兼容性查询", logo:"CI",
+    url:"https://caniuse.com",
+    desc:"查 CSS / JS 特性在浏览器里的支持情况。",
+    what:[
+      "输入任意 CSS 属性或 JS API，看各浏览器、各版本的支持比例和已知问题，附兼容写法和 polyfill。",
+      "做前端兼容决策的第一站。"
+    ],
+    rows:[["官网","https://caniuse.com","caniuse.com"]],
+    tips:["支持率按全球流量加权，看国内市场要自己打折。","同类：MDN 的浏览器兼容表更细。"]
+  },
+  {
+    cat:"网站", name:"DeepL", plat:"翻译 · 文档级", logo:"DL",
+    url:"https://www.deepl.com/translator",
+    desc:"翻译质量高，整篇文档能保留排版。",
+    what:[
+      "翻译质量在长句和专业表达上明显更自然，支持 PDF / Word / PPT 整篇上传，译文保留原排版。",
+      "还有写作润色、术语表功能。"
+    ],
+    rows:[["官网","https://www.deepl.com/translator","deepl.com/translator"]],
+    tips:["免费版有字数限制，文档翻译额度更紧。","中文互译有时不如国产模型，重要文稿两版对照看。"]
+  },
+  {
+    cat:"网站", name:"幕布", plat:"写作 · 大纲转脑图", logo:"MB",
+    url:"https://mubu.com",
+    desc:"大纲笔记一键转思维导图，理思路很快。",
+    what:[
+      "用层级大纲记笔记，写完一键切换成思维导图；适合写方案、拆解问题、做读书笔记。",
+      "支持导出 Word / PDF / 图片，也有大纲演示模式。"
+    ],
+    rows:[["官网","https://mubu.com","mubu.com"]],
+    tips:["免费版有文档数量限制。","写长文还是语雀 / Notion 更顺，幕布强在结构。"]
+  },
+  {
+    cat:"网站", name:"Notion", plat:"效率 · 笔记数据库", logo:"NO",
+    url:"https://www.notion.so",
+    desc:"笔记 + 数据库 + 项目管理，一页搞定。",
+    what:[
+      "块编辑器加数据库：笔记、待办、项目看板、读书清单、轻量 CRM 都能在一个页面里搭出来，模板生态很大。",
+      "团队协作、权限管理、页面分享都成熟。"
+    ],
+    rows:[["官网","https://www.notion.so","notion.so"]],
+    tips:["国内访问不稳定，重要数据别只放这里。","个人免费版够用，团队超人数要付费。"]
+  },
+  {
+    cat:"网站", name:"语雀", plat:"效率 · 文档知识库", logo:"Yu",
+    url:"https://www.yuque.com",
+    desc:"国内文档与知识库，排版干净、访问快。",
+    what:[
+      "阿里的文档平台，排版清爽、目录清晰，适合写手册、做团队知识库；支持表格、画板、代码块、思维导图。",
+      "分享链接的阅读体验比多数国内文档工具好。"
+    ],
+    rows:[["官网","https://www.yuque.com","yuque.com"]],
+    tips:["免费版有知识库数量和协作人数限制。","公开分享前检查一下权限设置。"]
+  },
+  {
+    cat:"网站", name:"飞书", plat:"效率 · 协作办公", logo:"FS",
+    url:"https://www.feishu.cn",
+    desc:"文档、表格、多维表格、会议一体。",
+    what:[
+      "把即时通讯、在线文档、多维表格、日历、视频会议串在一起，多维表格做项目管理和小型数据库很顺手。",
+      "个人也能免费用，和小团队协作体验最好。"
+    ],
+    rows:[["官网","https://www.feishu.cn","feishu.cn"]],
+    tips:["个人版功能有裁剪，团队规模上来才划算。","文件存在国内服务器，合规上比海外工具省事。"]
+  },
+  {
+    cat:"网站", name:"PairDrop", plat:"传输 · 局域网互传", logo:"PD",
+    url:"https://pairdrop.net",
+    desc:"同一网络下手机电脑互传，免登录。",
+    what:[
+      "打开网页就能和同一 WiFi 下的其他设备配对传文件，手机传电脑、电脑传手机都不用装 App、不用登录。",
+      "基于 WebRTC，开源，也可自建。"
+    ],
+    rows:[
+      ["官网","https://pairdrop.net","pairdrop.net"],
+      ["源码","https://github.com/schlagmichdoch/PairDrop","GitHub，开源"]
+    ],
+    tips:["必须在同一个局域网里，公司网络可能挡住。","传敏感文件前确认配对的是自己设备。"]
+  },
+  {
+    cat:"网站", name:"Wormhole", plat:"传输 · 加密临时链接", logo:"WH",
+    url:"https://wormhole.app",
+    desc:"端到端加密传文件，链接 24 小时失效。",
+    what:[
+      "把文件传上去生成一个链接，对方打开就能下；全程端到端加密，链接 24 小时后自动失效。",
+      "不超过 5 GB 的文件走浏览器直连，不落盘。"
+    ],
+    rows:[["官网","https://wormhole.app","wormhole.app"]],
+    tips:["大文件传输期间双方都要开着页面。","链接谁拿到谁能下，发之前确认发给对的人。"]
+  },
+  {
+    cat:"网站", name:"DeepSeek", plat:"AI · 对话与推理", logo:"DS",
+    url:"https://chat.deepseek.com",
+    desc:"免费的中文 AI，推理和写代码都稳。",
+    what:[
+      "国产大模型网页版，长链推理、数学、写代码、中文写作都强，支持上传文件、联网搜索。",
+      "日常问答和改稿免费够用，长上下文处理也不差。"
+    ],
+    rows:[["官网","https://chat.deepseek.com","chat.deepseek.com"]],
+    tips:["高峰期会排队或降速。","配合 DSH Go 可以在手机上用同一套引擎。"]
+  },
+  {
+    cat:"网站", name:"Kimi", plat:"AI · 长文档", logo:"KM",
+    url:"https://www.kimi.com",
+    desc:"丢几十页 PDF 进去，直接问重点。",
+    what:[
+      "长文本处理见长：一次能读很长的文档、网页、论文，让它总结要点、对比条款、列成表格都行。",
+      "适合看合同、年报、技术白皮书。"
+    ],
+    rows:[["官网","https://www.kimi.com","kimi.com"]],
+    tips:["超长文档回答可能漏细节，关键结论回原文核对。","涉密文件别上传。"]
+  },
+  {
+    cat:"网站", name:"即梦 AI", plat:"AI · 绘图视频", logo:"JM",
+    url:"https://jimeng.jianying.com",
+    desc:"AI 出图、图生视频，中文提示词友好。",
+    what:[
+      "字节的 AI 创作平台：文生图、图生图、图生视频、数字人口播，中文描述理解得好，出图风格偏商业化。",
+      "做封面、配图、短视频素材很快。"
+    ],
+    rows:[["官网","https://jimeng.jianying.com","jimeng.jianying.com"]],
+    tips:["每天送积分，生成视频消耗快。","商用前看清版权与授权说明。"]
+  },
+  {
+    cat:"网站", name:"Wolfram Alpha", plat:"查询 · 计算问答", logo:"WA",
+    url:"https://www.wolframalpha.com",
+    desc:"直接给答案的计算引擎，不是搜索。",
+    what:[
+      "输入方程、积分、单位换算、汇率、化学式、统计数据，它直接算出结果并给出步骤和图表，而不是给你一堆网页。",
+      "写作业、做工程估算、核对数字特别好用。"
+    ],
+    rows:[["官网","https://www.wolframalpha.com","wolframalpha.com"]],
+    tips:["详细分步解答要订阅 Pro。","英文提问效果最好。"]
+  },
+  {
+    cat:"网站", name:"国家统计局", plat:"数据 · 官方统计", logo:"SG",
+    url:"https://data.stats.gov.cn",
+    desc:"官方统计数据，写报告引用最可靠。",
+    what:[
+      "国家统计局的数据库：GDP、人口、CPI、就业、分行业分地区数据，能按月 / 季度 / 年查，导出 Excel。",
+      "写报告、做分析时比二手报道可信。"
+    ],
+    rows:[["官网","https://data.stats.gov.cn","data.stats.gov.cn"]],
+    tips:["网站偶尔维护打不开，换时间再试。","注意口径和修订版本，跨年对比要看说明。"]
+  },
+  {
+    cat:"网站", name:"维基百科", plat:"查询 · 百科", logo:"WK",
+    url:"https://zh.wikipedia.org",
+    desc:"查概念、人物、事件的起点，带参考文献。",
+    what:[
+      "覆盖面最广的百科，条目下面附参考文献，可以顺着来源往原始资料查。",
+      "技术概念、历史事件、人物背景，先用它建立框架。"
+    ],
+    rows:[["官网","https://zh.wikipedia.org","zh.wikipedia.org"]],
+    tips:["国内直连不稳定，可能需要网络条件。","别把百科当最终依据，引用时回到它列的来源。"]
+  },
+
+  /* ---------------- 国行 GMS ---------------- */
+  {
+    cat:"GMS", name:"小米 / 红米", plat:"HyperOS / MIUI", logo:"MI",
+    status:["ok","可开"], url:"https://www.mi.com",
+    desc:"设置里开「谷歌基础服务」，再装 Play 商店即可。",
+    what:[
+      "主流国行机型在系统里预置了 GMS 框架，默认关闭、桌面也没有 Play 商店，打开开关再自己装一个商店 APK 就能用，不需要 Root 或虚拟框架。",
+      "澎湃 OS 和 MIUI 12.5 之后基本都有这个入口；小米官方也澄清过「小米不再支持 GMS」是谣言。"
+    ],
+    paths:["设置 → 账号与同步 → 开启「谷歌基础服务」","再安装 Google Play 商店 APK"],
+    rows:[
+      ["小米官网","https://www.mi.com","mi.com"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["部分低端机型（百元机、部分红米数字系列低配版）为省空间会把 GMS 框架彻底精简掉，设置里找不到开关，这种很难完美补装。","找不到开关又想用，只能解锁 BL 刷国际版 / EEA 版 ROM；澎湃 OS 的解锁政策收紧了，刷之前先查机型配额。"]
+  },
+  {
+    cat:"GMS", name:"OPPO", plat:"ColorOS 国行", logo:"OP",
+    status:["ok","可开"], url:"https://www.oppo.com/cn/",
+    desc:"用户与账号（或其他设置）里开谷歌基础服务。",
+    what:[
+      "主流国行机型出厂带 GMS 框架但默认关闭，开关打开后再装 Play 商店即可；部分较新机型甚至直接把 Play 商店 APK 装上就会自动激活。",
+      "国行版功能上有区域限制：Circle to Search、Gemini、Hey Google 这类默认不给，社区有 Coogle 这类模块专门解除。"
+    ],
+    paths:["设置 → 用户与账号 → 谷歌基础服务（部分版本在 设置 → 其他设置 → Google 设置）"],
+    rows:[
+      ["OPPO 官网","https://www.oppo.com/cn/","oppo.com/cn"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["开关打开后去自带应用商店搜「Google Play 商店」装一次，或者直接装商店 APK。","低端机型可能同样把框架精简掉了，翻不到就只剩刷国际版固件这条路。"]
+  },
+  {
+    cat:"GMS", name:"vivo / iQOO", plat:"OriginOS 国行", logo:"v",
+    status:["ok","可开"], url:"https://www.vivo.com.cn",
+    desc:"用户与账号里开「谷歌基础服务」，iQOO 同一路径。",
+    what:[
+      "vivo 和 iQOO 国行都跑 OriginOS，预置了 GMS 框架、默认关闭；在账号菜单里打开开关后系统会自动下载并注册 Play 服务，状态栏会出现绿色对勾。",
+      "同样是受限版本，完整的 Play 服务、Gemini、圈选搜索要靠额外模块（如 OriGoogle）才能补齐。"
+    ],
+    paths:["设置 → 用户与账号 → 谷歌基础服务 → 开启","部分版本写作：设置 → 账号与同步 → 谷歌服务"],
+    rows:[
+      ["vivo 官网","https://www.vivo.com.cn","vivo.com.cn"],
+      ["iQOO 官网","https://www.iqoo.com","iqoo.com"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["开启时必须能连到 Google，否则会卡在「正在核对信息」不动，这不是开关坏了。","Funtouch 时代的老机型多数没有这个入口；低配版也可能没有预置。"]
+  },
+  {
+    cat:"GMS", name:"一加", plat:"ColorOS 国行", logo:"1+",
+    status:["ok","可开"], url:"https://www.oneplus.com/cn",
+    desc:"和 OPPO 同一套，ColorOS 里开谷歌基础服务。",
+    what:[
+      "国行一加现在跑 ColorOS，沿用 OPPO 那套开关；氢 OS 时代也是系统里给一个「谷歌服务」开关。",
+      "开了以后 Play 商店能装、账号能登，但同样是国行限制版，部分 Google 功能不给用。"
+    ],
+    paths:["设置 → 用户与账号（或 其他设置）→ 谷歌基础服务 → 开启"],
+    rows:[
+      ["一加官网","https://www.oneplus.com/cn","oneplus.com/cn"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["Ace 系列部分机型默认关闭，需要手动开。","版本差异大：同一代机型不同批次，入口位置和有无都可能不一样。"]
+  },
+  {
+    cat:"GMS", name:"realme", plat:"realme UI 国行", logo:"rm",
+    status:["warn","看版本"], url:"https://www.realme.com/cn/",
+    desc:"底层同 ColorOS，部分机型带谷歌基础服务。",
+    what:[
+      "realme UI 底层和 ColorOS 同源，国行部分机型也带「谷歌基础服务 / Google 设置」入口，开了就能装 Play 商店。",
+      "这一档机型差异最大，同一系列不同版本都可能不一样。"
+    ],
+    paths:["设置 → 用户与账号（或 其他设置）→ 谷歌基础服务"],
+    rows:[
+      ["realme 官网","https://www.realme.com/cn/","realme.com/cn"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["找不到就走刷国际版 ROM，或者退一步用 Aurora Store 装应用（不需要 GMS）。","低端机型可能把框架精简掉了，Play 服务更新也容易失败。"]
+  },
+  {
+    cat:"GMS", name:"荣耀", plat:"MagicOS 8.0+", logo:"HN",
+    status:["ok","可开（新机）"], url:"https://www.honor.com/cn/",
+    desc:"用户和账户里开「Google Play 服务」，老机型不支持。",
+    what:[
+      "荣耀国行从 MagicOS 8.0 起，部分机型在系统里预置了 GMS，入口叫「Google Play 服务」，官方客服教程明确写了这个位置。",
+      "开启后到应用市场搜「出国」「出境」这类关键词，就能下载使用境外应用；也可以自己装 Play 商店 APK。"
+    ],
+    paths:["设置 → 用户和账户 → Google Play 服务 → 开启"],
+    rows:[
+      ["荣耀官网","https://www.honor.com/cn/","honor.com/cn"],
+      ["荣耀教程","https://club-api.c.hihonor.com/cn/thread-29733063-1-1.html","荣耀官方社区：Google Play 服务全攻略"]
+    ],
+    tips:["荣耀 50 / 60 / 70 这类老机型国行全系没有 GMS，升级 MagicOS 8.0 也不会有，刷机也解决不了。","开启需要境外网络环境，否则激活不了；开启后耗电会略微增加。"]
+  },
+  {
+    cat:"GMS", name:"华为", plat:"EMUI / HarmonyOS", logo:"HW",
+    status:["bad","无解"], url:"https://www.huawei.com/cn/",
+    desc:"没有框架也没有开关，只能靠容器 + microG。",
+    what:[
+      "受制裁影响，华为国行既没有内置 GMS 框架，也没有开启按钮；直接装官方谷歌套件会闪退报错。",
+      "现行办法是容器方案：microG（开源 GMS 替代）配合出境易、GBox 这类工具，在容器里模拟运行 Google 服务和 Play 商店，部分机型可以用 GSpace。"
+    ],
+    paths:["系统里没有可开启的入口，别在设置里找"],
+    rows:[
+      ["华为官网","https://www.huawei.com/cn/","huawei.com/cn"],
+      ["microG","https://github.com/microg/GmsCore/releases/latest","开源替代框架"]
+    ],
+    tips:["容器里跑 Google 应用，通知、账号同步、定位都不完整，部分银行和游戏 App 会检测环境。","HarmonyOS NEXT（纯血鸿蒙）连 Android APK 都不支持，容器方案也无效。"]
+  },
+  {
+    cat:"GMS", name:"三星国行", plat:"One UI 中国版", logo:"SS",
+    status:["blue","需刷固件"], url:"https://www.samsung.com.cn",
+    desc:"国行固件不带 Google 服务，得刷港版或国际版。",
+    what:[
+      "国行三星的 One UI 中国版固件里没有 Google 服务，也没有开关；要 GMS 通常刷港版（TGY）或国际版固件。",
+      "刷官方固件一般不会熔断 Knox（熔断主要发生在 root / 刷第三方内核），但会清空数据。"
+    ],
+    paths:["国行系统里没有可开启的入口"],
+    rows:[
+      ["三星官网","https://www.samsung.com.cn","samsung.com.cn"],
+      ["Google 认证","https://support.google.com/googleplay/answer/7165974","设备未认证时看这里"]
+    ],
+    tips:["刷不同地区固件会影响 OTA、保修和部分本地功能（公交卡、支付）。","用 Odin 刷官方固件前先备份，刷完数据全清。"]
+  },
+  {
+    cat:"GMS", name:"iPhone 国行", plat:"iOS · 不涉及 GMS", logo:"iP",
+    status:["blue","另一套逻辑"], url:"https://www.apple.com.cn",
+    desc:"iOS 没有 GMS 这回事，换个区 Apple ID 就行。",
+    what:[
+      "iPhone 用的是 iOS 生态，完全不存在安卓的 GMS 框架，也就没有「开不开 GMS」的问题。",
+      "国行 iPhone 只要在 App Store 登录一个非中国大陆区的 Apple ID，就能直接下载 YouTube、Gmail、Google Maps 等谷歌系应用，没有任何框架限制。"
+    ],
+    paths:["App Store → 头像 → 退出登录 → 换成非大陆区 Apple ID"],
+    rows:[
+      ["Apple 官网","https://www.apple.com.cn","apple.com.cn"],
+      ["App Store","https://www.apple.com.cn/app-store/","App Store 介绍"]
+    ],
+    tips:["非大陆区 Apple ID 需要对应地区的信息或礼品卡充值，注册时注意地区与支付方式。","换区后部分国区应用、订阅和 iCloud 数据可能受影响，建议只用来登 App Store，别动 iCloud 主账号。"]
+  },
+  {
+    cat:"GMS", name:"三步判断你的机器", plat:"通用方法", logo:"?",
+    status:["blue","先自查"], url:"https://support.google.com/googleplay/answer/7165974",
+    desc:"不用猜，三步就知道你这台能不能开。",
+    what:[
+      "第一步：在设置里直接搜「Google」或「谷歌」，看有没有「基础服务 / Google Play 服务 / Google 设置」这类条目。",
+      "第二步：装个设备信息类应用，看应用列表里有没有 com.google.android.gms（Play 服务）和 com.android.vending（Play 商店）。",
+      "第三步：装上 Play 商店但提示「此设备未获得 Play 保护认证」，说明组件在但没认证，去 Google 的认证页面注册设备 ID。"
+    ],
+    paths:["设置搜索框直接搜「Google」是最快的办法"],
+    rows:[
+      ["设备认证","https://www.google.com/android/uncertified/","填 GSF ID 注册为认证设备"],
+      ["认证说明","https://support.google.com/googleplay/answer/7165974","Google Play 帮助"]
+    ],
+    tips:["国行 GMS 组件普遍偏旧，Play 服务建议手动更新到较新版本，否则有些应用会闪退。","低端入门机型的框架可能被彻底精简，设置里搜不到就是真没有，别硬折腾。","别用「谷歌安装器」这类工具，Android 7 之后基本无效，还常带广告和后门。"]
+  }
+];
+
+const GH = {
+  "nekodrop":"https://github.com/zheznanohana/nekodrop",
+  "LocalSend":"https://github.com/localsend/localsend",
+  "Mole":"https://github.com/tw93/Mole",
+  "Motrix":"https://github.com/agalwood/Motrix",
+  "7-Zip":"https://github.com/ip7z/7zip",
+  "Shizuku":"https://github.com/RikkaApps/Shizuku",
+  "microG":"https://github.com/microg/GmsCore",
+  "DSH Go":"https://github.com/ccch1mneyyy/dsh-Go",
+  "dsh-TUI":"https://github.com/ccch1mneyyy/dsh-TUI",
+  "GApps（谷歌服务包）":"https://github.com/MindTheGapps",
+  "IT-Tools":"https://github.com/CorentinTh/it-tools",
+  "Stirling PDF":"https://github.com/Stirling-Tools/Stirling-PDF",
+  "Squoosh":"https://github.com/GoogleChromeLabs/squoosh",
+  "Excalidraw":"https://github.com/excalidraw/excalidraw",
+  "draw.io":"https://github.com/jgraph/drawio",
+  "CyberChef":"https://github.com/gchq/CyberChef",
+  "PairDrop":"https://github.com/schlagmichdoch/PairDrop",
+  "肉呆去广告":"https://github.com/rddmwmddr/android-ad-cleaner",
+  "PureHub":"https://github.com/shoyrulove-dev/PureHub",
+  "Median 浏览器":"https://github.com/bi-box/Median"
+};
+
+const _nTools = DATA.filter(x => x.cat !== 'GMS' && x.cat !== '网站').length;
+const _nGms = DATA.filter(x => x.cat === 'GMS').length;
+const _nWeb = DATA.filter(x => x.cat === '网站').length;
+document.getElementById('sub').textContent =
+  `点卡片看它干什么用 · 「进入网站」直达官网，「返回」继续挑 · ${_nTools} 个软件 · ${_nGms} 张国行 GMS · ${_nWeb} 个网站工具`;
+
+const gridEl = document.getElementById('grid');
+const gridGms = document.getElementById('grid-gms');
+const gridWeb = document.getElementById('grid-web');
+const emptyEl = document.getElementById('empty');
+const qEl = document.getElementById('q');
+const chips = [...document.querySelectorAll('.chip')];
+const hTools = document.getElementById('h-tools');
+const hGms = document.getElementById('h-gms');
+const hWeb = document.getElementById('h-web');
+const cTools = document.getElementById('c-tools');
+const cGms = document.getElementById('c-gms');
+const cWeb = document.getElementById('c-web');
+const hintGms = document.getElementById('hint-gms');
+const hintWeb = document.getElementById('hint-web');
+let activeCat = '全部';
+
+function cardEl(it){
+  const btn = document.createElement('button');
+  btn.className = 'card';
+  btn.type = 'button';
+  const st = it.status ? `<span class="status ${it.status[0]}">${it.status[1]}</span>` : '';
+  const gh = GH[it.name] ? `<span class="gh" title="开源项目：${GH[it.name]}">GitHub</span>` : '';
+  btn.innerHTML = `
+    <div class="row1">
+      <div class="logo">${it.logo}</div>
+      <div>
+        <div class="name">${it.name}</div>
+        <div class="plat">${it.plat}</div>
+      </div>
+      ${st}
+    </div>
+    <p class="desc">${it.desc}</p>
+    <div class="open">点击看详情 →${gh}</div>`;
+  btn.addEventListener('click', () => openModal(it));
+  return btn;
+}
+
+function render(){
+  const q = qEl.value.trim().toLowerCase();
+  gridEl.innerHTML = '';
+  gridGms.innerHTML = '';
+  gridWeb.innerHTML = '';
+  let nTools = 0, nGms = 0, nWeb = 0;
+
+  DATA.forEach(it => {
+    const isGms = it.cat === 'GMS';
+    const isWeb = it.cat === '网站';
+    if (activeCat !== '全部' && it.cat !== activeCat) return;
+    const hay = (it.name + it.plat + it.desc + it.cat + it.what.join('') + (it.tips||[]).join('')).toLowerCase();
+    if (q && !hay.includes(q)) return;
+    if (isGms){ gridGms.appendChild(cardEl(it)); nGms++; }
+    else if (isWeb){ gridWeb.appendChild(cardEl(it)); nWeb++; }
+    else { gridEl.appendChild(cardEl(it)); nTools++; }
+  });
+
+  cTools.textContent = nTools ? nTools + ' 个' : '';
+  cGms.textContent = nGms ? nGms + ' 个' : '';
+  cWeb.textContent = nWeb ? nWeb + ' 个' : '';
+
+  hTools.style.display = nTools > 0 ? 'flex' : 'none';
+  gridEl.style.display = nTools > 0 ? 'grid' : 'none';
+  hGms.style.display = nGms > 0 ? 'flex' : 'none';
+  gridGms.style.display = nGms > 0 ? 'grid' : 'none';
+  hintGms.style.display = nGms > 0 ? 'block' : 'none';
+  hWeb.style.display = nWeb > 0 ? 'flex' : 'none';
+  gridWeb.style.display = nWeb > 0 ? 'grid' : 'none';
+  hintWeb.style.display = nWeb > 0 ? 'block' : 'none';
+
+  emptyEl.style.display = (nTools + nGms + nWeb) ? 'none' : 'block';
+}
+
+/* ---------- 弹窗 ---------- */
+const overlay = document.getElementById('overlay');
+const mLogo = document.getElementById('m-logo');
+const mTitle = document.getElementById('m-title');
+const mPlat = document.getElementById('m-plat');
+const mBody = document.getElementById('m-body');
+const mGo = document.getElementById('m-go');
+const mBack = document.getElementById('m-back');
+const mClose = document.getElementById('m-close');
+let lastFocus = null;
+
+function openModal(it){
+  lastFocus = document.activeElement;
+  mLogo.textContent = it.logo;
+  mTitle.textContent = it.name;
+  mPlat.textContent = it.plat;
+
+  const rowList = (it.rows || []).map(r => r.slice());
+  const repo = GH[it.name];
+  if (repo && !rowList.some(r => String(r[1]).startsWith(repo))) {
+    rowList.push(["GitHub", repo, repo.replace("https://github.com/", "github.com/")]);
+  }
+  const rows = rowList.map(([k, href, label]) =>
+    `<div class="kv"><span class="k">${k}</span><a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a></div>`
+  ).join('');
+  const what = (it.what || []).map(p => `<p>${p}</p>`).join('');
+  const paths = (it.paths || []).map(p => `<div class="path">${p}</div>`).join('');
+  const tips = (it.tips || []).map(t => `<li>${t}</li>`).join('');
+
+  mBody.innerHTML = `
+    <h4>${it.cat === 'GMS' ? '能不能开' : '它是干什么的'}</h4>
+    ${what}
+    ${paths ? `<h4>在哪开</h4>${paths}` : ''}
+    <h4>官方入口</h4>
+    ${rows}
+    <h4>注意</h4>
+    <ul>${tips}</ul>`;
+
+  // 国行 GMS 卡片只留「返回」，不放站外链接
+  const isGms = it.cat === 'GMS';
+  mGo.style.display = isGms ? 'none' : '';
+  mGo.href = it.url;
+
+  overlay.classList.add('show');
+  document.body.classList.add('lock');
+  (isGms ? mBack : mGo).focus({ preventScroll:true });
+}
+
+function closeModal(){
+  overlay.classList.remove('show');
+  document.body.classList.remove('lock');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+}
+
+mBack.addEventListener('click', closeModal);
+mClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && overlay.classList.contains('show')) closeModal();
+});
+
+chips.forEach(c => c.addEventListener('click', () => {
+  activeCat = c.dataset.cat;
+  chips.forEach(x => x.classList.toggle('on', x === c));
+  render();
+}));
+qEl.addEventListener('input', render);
+render();
+
+/* ---------------- 摸鱼小游戏 ---------------- */
+(function(){
+  const tabs = [...document.querySelectorAll('.gtab')];
+  const panels = {};
+  document.querySelectorAll('.game-panel').forEach(el => { panels[el.id] = el; });
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : +v; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  };
+
+  /* ===== 2048 ===== */
+  const board = document.getElementById('board2048');
+  const sEl = document.getElementById('s2048');
+  const bEl = document.getElementById('b2048');
+  const COLORS = {2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',128:'#edcf72',256:'#edcc61',512:'#edc850',1024:'#edc53f',2048:'#edc22e'};
+  let grid, score, over, best = store.get('nd_best2048', 0);
+  bEl.textContent = best;
+
+  function newGame2048(){
+    grid = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    score = 0; over = false;
+    addTile(); addTile(); draw2048();
+  }
+  function addTile(){
+    const empty = [];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++) if(!grid[r][c]) empty.push([r,c]);
+    if(!empty.length) return;
+    const p = empty[Math.floor(Math.random()*empty.length)];
+    grid[p[0]][p[1]] = Math.random() < 0.9 ? 2 : 4;
+  }
+  function draw2048(){
+    sEl.textContent = score;
+    if(score > best){ best = score; store.set('nd_best2048', best); bEl.textContent = best; }
+    board.innerHTML = '';
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+      const v = grid[r][c];
+      const d = document.createElement('div');
+      d.className = 'cell2048';
+      if(v){
+        d.textContent = v;
+        d.style.background = COLORS[v] || '#3c3a32';
+        d.style.color = v <= 4 ? '#776e65' : '#f9f6f2';
+        d.style.fontSize = v >= 1024 ? '17px' : (v >= 128 ? '21px' : '26px');
+      }
+      board.appendChild(d);
+    }
+    if(over){
+      const o = document.createElement('div');
+      o.className = 'over2048';
+      o.innerHTML = '<div>游戏结束</div>';
+      const btn = document.createElement('button');
+      btn.className = 'gbtn'; btn.type = 'button'; btn.textContent = '再来一局';
+      btn.onclick = newGame2048;
+      o.appendChild(btn);
+      board.appendChild(o);
+    }
+  }
+  function slideLine(line){
+    const vals = line.filter(v => v), out = [];
+    let gained = 0;
+    for(let i=0;i<vals.length;i++){
+      if(i+1 < vals.length && vals[i] === vals[i+1]){ out.push(vals[i]*2); gained += vals[i]*2; i++; }
+      else out.push(vals[i]);
+    }
+    while(out.length < 4) out.push(0);
+    return { out, gained };
+  }
+  function move2048(dir){ // 0 上 1 右 2 下 3 左
+    if(over) return;
+    const before = JSON.stringify(grid);
+    for(let i=0;i<4;i++){
+      const line = [];
+      for(let j=0;j<4;j++){
+        if(dir === 3) line.push(grid[i][j]);
+        else if(dir === 1) line.push(grid[i][3-j]);
+        else if(dir === 0) line.push(grid[j][i]);
+        else line.push(grid[3-j][i]);
+      }
+      const res = slideLine(line);
+      score += res.gained;
+      for(let j=0;j<4;j++){
+        if(dir === 3) grid[i][j] = res.out[j];
+        else if(dir === 1) grid[i][3-j] = res.out[j];
+        else if(dir === 0) grid[j][i] = res.out[j];
+        else grid[3-j][i] = res.out[j];
+      }
+    }
+    if(JSON.stringify(grid) !== before) addTile();
+    if(!canMove2048()) over = true;
+    draw2048();
+  }
+  function canMove2048(){
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+      if(!grid[r][c]) return true;
+      if(c<3 && grid[r][c] === grid[r][c+1]) return true;
+      if(r<3 && grid[r][c] === grid[r+1][c]) return true;
+    }
+    return false;
+  }
+  const KEY2048 = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3, w:0, d:1, s:2, a:3, W:0, D:1, S:2, A:3};
+  board.addEventListener('keydown', e => {
+    const d = KEY2048[e.key];
+    if(d === undefined) return;
+    e.preventDefault();
+    move2048(d);
+  });
+  board.addEventListener('click', () => board.focus());
+  let t2048 = null;
+  board.addEventListener('touchstart', e => { const t = e.touches[0]; t2048 = {x:t.clientX, y:t.clientY}; }, {passive:true});
+  board.addEventListener('touchend', e => {
+    if(!t2048) return;
+    const t = e.changedTouches[0], dx = t.clientX - t2048.x, dy = t.clientY - t2048.y;
+    t2048 = null;
+    if(Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if(Math.abs(dx) > Math.abs(dy)) move2048(dx > 0 ? 1 : 3);
+    else move2048(dy > 0 ? 2 : 0);
+  });
+  document.getElementById('r2048').onclick = newGame2048;
+  // 手机端方向键
+  [...document.querySelectorAll('#dpad2048 button')].forEach(b => {
+    b.addEventListener('click', () => move2048(+b.dataset.move));
+  });
+  newGame2048();
+  /* ===== 贪吃蛇 ===== */
+  const cv = document.getElementById('snakeCanvas');
+  const ctx = cv.getContext('2d');
+  const ssEl = document.getElementById('ssnake');
+  const bsEl = document.getElementById('bsnake');
+  const snakeBtn = document.getElementById('rsnake');
+  const CELL = 20, COLS = 16;
+  let snake, sdir, food, snakeScore, timer = null, running = false, snakeOver = false;
+  let snakeBest = store.get('nd_bestsnake', 0);
+  bsEl.textContent = snakeBest;
+
+  // 难度：简单 180ms / 中等 130ms / 困难 90ms
+  let snakeDelay = store.get('nd_snakedelay', 130) || 130;
+  const diffBtns = [...document.querySelectorAll('#diff .dbtn')];
+  function syncDiff(){ diffBtns.forEach(b => b.classList.toggle('on', +b.dataset.ms === snakeDelay)); }
+  function setDelay(ms){
+    snakeDelay = ms;
+    store.set('nd_snakedelay', ms);
+    syncDiff();
+    if(running){ clearInterval(timer); timer = setInterval(stepSnake, snakeDelay); }
+  }
+  diffBtns.forEach(b => b.addEventListener('click', () => setDelay(+b.dataset.ms)));
+  syncDiff();
+
+  function resetSnake(){
+    snake = [{x:8,y:8},{x:7,y:8},{x:6,y:8}];
+    sdir = {x:1,y:0}; snakeScore = 0; snakeOver = false;
+    ssEl.textContent = 0;
+    placeFood(); drawSnake();
+  }
+  function placeFood(){
+    let p;
+    do { p = {x: Math.floor(Math.random()*COLS), y: Math.floor(Math.random()*COLS)}; }
+    while(snake.some(s => s.x === p.x && s.y === p.y));
+    food = p;
+  }
+  function drawSnake(){
+    ctx.fillStyle = '#12161d';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#f26d6d';
+    ctx.beginPath();
+    ctx.arc(food.x*CELL + CELL/2, food.y*CELL + CELL/2, CELL/2 - 3, 0, Math.PI*2);
+    ctx.fill();
+    snake.forEach((s, i) => {
+      ctx.fillStyle = i === 0 ? '#8fb2ff' : '#4169c8';
+      ctx.fillRect(s.x*CELL + 1, s.y*CELL + 1, CELL - 2, CELL - 2);
+    });
+    if(snakeOver){
+      ctx.fillStyle = 'rgba(10,12,16,.74)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e7e9ee';
+      ctx.font = '600 16px -apple-system,"Microsoft YaHei",sans-serif';
+      ctx.fillText('游戏结束 · 得分 ' + snakeScore, cv.width/2, cv.height/2 - 6);
+      ctx.fillStyle = '#98a1ad';
+      ctx.font = '12px -apple-system,"Microsoft YaHei",sans-serif';
+      ctx.fillText('点「再来一局」重新开始', cv.width/2, cv.height/2 + 20);
+    }
+  }
+  function stepSnake(){
+    // 无墙：从一边出去就从另一边回来
+    let head = {x: snake[0].x + sdir.x, y: snake[0].y + sdir.y};
+    head.x = (head.x + COLS) % COLS;
+    head.y = (head.y + COLS) % COLS;
+    const willGrow = head.x === food.x && head.y === food.y;
+    const body = willGrow ? snake : snake.slice(0, -1); // 尾巴会移开，不算撞
+    if(body.some(s => s.x === head.x && s.y === head.y)){ endSnake(); return; }
+    snake.unshift(head);
+    if(willGrow){
+      snakeScore += 10; ssEl.textContent = snakeScore; placeFood();
+    } else snake.pop();
+    drawSnake();
+  }
+  function startSnake(){
+    if(running) return;
+    if(snakeOver){ resetSnake(); }
+    running = true;
+    snakeBtn.textContent = '暂停';
+    clearInterval(timer);
+    timer = setInterval(stepSnake, snakeDelay);
+    cv.focus();
+  }
+  function endSnake(){
+    running = false; snakeOver = true;
+    clearInterval(timer); timer = null;
+    snakeBtn.textContent = '再来一局';
+    if(snakeScore > snakeBest){ snakeBest = snakeScore; store.set('nd_bestsnake', snakeBest); bsEl.textContent = snakeBest; }
+    drawSnake();
+  }
+  function pauseSnake(){
+    running = false;
+    clearInterval(timer); timer = null;
+    snakeBtn.textContent = '继续';
+  }
+  snakeBtn.onclick = () => {
+    if(running){ pauseSnake(); return; }
+    if(snakeOver){ resetSnake(); startSnake(); return; }
+    startSnake();
+  };
+  const KEYDIR = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0],
+                  w:[0,-1], s:[0,1], a:[-1,0], d:[1,0], W:[0,-1], S:[0,1], A:[-1,0], D:[1,0]};
+  cv.addEventListener('keydown', e => {
+    const v = KEYDIR[e.key];
+    if(!v) return;
+    e.preventDefault();
+    if(v[0] === -sdir.x && v[1] === -sdir.y) return;
+    sdir = {x:v[0], y:v[1]};
+    if(!running && !snakeOver) startSnake();
+  });
+  cv.addEventListener('click', () => cv.focus());
+  let tsn = null;
+  cv.addEventListener('touchstart', e => { const t = e.touches[0]; tsn = {x:t.clientX, y:t.clientY}; }, {passive:true});
+  cv.addEventListener('touchend', e => {
+    if(!tsn) return;
+    const t = e.changedTouches[0], dx = t.clientX - tsn.x, dy = t.clientY - tsn.y;
+    tsn = null;
+    if(Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    let v;
+    if(Math.abs(dx) > Math.abs(dy)) v = [dx > 0 ? 1 : -1, 0];
+    else v = [0, dy > 0 ? 1 : -1];
+    if(v[0] === -sdir.x && v[1] === -sdir.y) return;
+    sdir = {x:v[0], y:v[1]};
+    if(!running && !snakeOver) startSnake();
+  });
+  // 手机上的方向键
+  [...document.querySelectorAll('#dpad button')].forEach(b => {
+    b.addEventListener('click', () => {
+      const dirs = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+      const v = dirs[b.dataset.dir];
+      if(!v || (v[0] === -sdir.x && v[1] === -sdir.y)) return;
+      sdir = {x:v[0], y:v[1]};
+      if(!running && !snakeOver) startSnake();
+    });
+  });
+  resetSnake();
+
+  /* ===== 记忆翻牌 ===== */
+  const mm = document.getElementById('boardMemory');
+  const movEl = document.getElementById('mmoves');
+  const pairEl = document.getElementById('mpairs');
+  const winEl = document.getElementById('mwin');
+  const EMO = ['🍎','🍌','🍇','🍉','🍑','🥝','🍍','🥥'];
+  let deck = [], firstPick = null, lock = false, moves = 0, pairs = 0;
+
+  function newMemory(){
+    deck = EMO.concat(EMO).map((v, i) => ({v, id:i}));
+    for(let i = deck.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    firstPick = null; lock = false; moves = 0; pairs = 0;
+    movEl.textContent = 0; pairEl.textContent = 0; winEl.textContent = '';
+    mm.innerHTML = '';
+    deck.forEach((card, i) => {
+      const b = document.createElement('button');
+      b.className = 'mcard'; b.type = 'button'; b.textContent = '?';
+      b.addEventListener('click', () => flipCard(b, i));
+      mm.appendChild(b);
+    });
+  }
+  function flipCard(btn, i){
+    if(lock || btn.classList.contains('up') || btn.classList.contains('done')) return;
+    btn.classList.add('up'); btn.textContent = deck[i].v;
+    if(firstPick === null){ firstPick = {btn, i}; return; }
+    moves++; movEl.textContent = moves;
+    const a = firstPick;
+    firstPick = null;
+    if(deck[a.i].v === deck[i].v){
+      a.btn.classList.add('done'); btn.classList.add('done');
+      pairs++; pairEl.textContent = pairs;
+      if(pairs === EMO.length) winEl.textContent = `全部配对完成，用了 ${moves} 步`;
+    } else {
+      lock = true;
+      setTimeout(() => {
+        [a.btn, btn].forEach(b => { b.classList.remove('up'); b.textContent = '?'; });
+        lock = false;
+      }, 640);
+    }
+  }
+  document.getElementById('rmemory').onclick = newMemory;
+  newMemory();
+
+  /* ===== 打砖块 ===== */
+  const bc = document.getElementById('breakoutCanvas');
+  const bctx = bc.getContext('2d');
+  const sBrick = document.getElementById('sbrick');
+  const lBrick = document.getElementById('lbrick');
+  const rBrick = document.getElementById('rbreakout');
+  let bPaddle = 128, bBall = null, bBricks = [], bLives = 3, bScore = 0, bRunning = false, bRaf = null, bOver = false;
+  const BALL_V = 3.2, PAD_W = 64;
+
+  function cvText(x, cv, l1, l2){
+    x.fillStyle = 'rgba(10,12,16,.74)';
+    x.fillRect(0, 0, cv.width, cv.height);
+    x.textAlign = 'center';
+    x.fillStyle = '#e7e9ee';
+    x.font = '600 16px -apple-system,"Microsoft YaHei",sans-serif';
+    x.fillText(l1, cv.width/2, cv.height/2 - 4);
+    x.fillStyle = '#98a1ad';
+    x.font = '12px -apple-system,"Microsoft YaHei",sans-serif';
+    x.fillText(l2, cv.width/2, cv.height/2 + 20);
+  }
+  function initBricks(){
+    bBricks = [];
+    const cols = 6, rows = 4, bw = 47, bh = 15;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      bBricks.push({x: 6 + c*(bw+5), y: 34 + r*(bh+6), w: bw, h: bh, alive: true, row: r});
+    }
+  }
+  function resetBreakout(){
+    bPaddle = (bc.width - PAD_W)/2;
+    bBall = {x: bc.width/2, y: bc.height - 46, r: 5, vx: BALL_V * 0.7, vy: -BALL_V};
+    bLives = 3; bScore = 0; bOver = false; bRunning = false;
+    sBrick.textContent = 0; lBrick.textContent = 3;
+    rBrick.textContent = '开始';
+    initBricks(); drawBreakout();
+  }
+  function drawBreakout(){
+    bctx.fillStyle = '#12161d';
+    bctx.fillRect(0, 0, bc.width, bc.height);
+    const COLS = ['#7ea6ff','#67e0b4','#f2b978','#f26d6d'];
+    bBricks.forEach(b => {
+      if(!b.alive) return;
+      bctx.fillStyle = COLS[b.row % 4];
+      bctx.fillRect(b.x, b.y, b.w, b.h);
+    });
+    bctx.fillStyle = '#e7e9ee';
+    bctx.fillRect(bPaddle, bc.height - 14, PAD_W, 8);
+    if(bBall){
+      bctx.beginPath();
+      bctx.arc(bBall.x, bBall.y, bBall.r, 0, Math.PI*2);
+      bctx.fillStyle = '#fff'; bctx.fill();
+    }
+    if(bOver) cvText(bctx, bc, '游戏结束 · 得分 ' + bScore, '点「再来一局」重新开始');
+  }
+  function stepBreakout(){
+    if(!bRunning) return;
+    bBall.x += bBall.vx; bBall.y += bBall.vy;
+    if(bBall.x < bBall.r){ bBall.x = bBall.r; bBall.vx = Math.abs(bBall.vx); }
+    if(bBall.x > bc.width - bBall.r){ bBall.x = bc.width - bBall.r; bBall.vx = -Math.abs(bBall.vx); }
+    if(bBall.y < bBall.r){ bBall.y = bBall.r; bBall.vy = Math.abs(bBall.vy); }
+    const py = bc.height - 14;
+    if(bBall.vy > 0 && bBall.y + bBall.r >= py && bBall.y < py + 12 &&
+       bBall.x > bPaddle - 6 && bBall.x < bPaddle + PAD_W + 6){
+      bBall.y = py - bBall.r;
+      const hit = Math.max(-1, Math.min(1, (bBall.x - (bPaddle + PAD_W/2)) / (PAD_W/2)));
+      const sp = Math.hypot(BALL_V, BALL_V * 0.7);
+      bBall.vx = hit * sp;
+      bBall.vy = -Math.sqrt(Math.max(1, sp*sp - bBall.vx*bBall.vx));
+    }
+    for(const b of bBricks){
+      if(!b.alive) continue;
+      if(bBall.x > b.x - bBall.r && bBall.x < b.x + b.w + bBall.r &&
+         bBall.y > b.y - bBall.r && bBall.y < b.y + b.h + bBall.r){
+        b.alive = false; bScore += 10; sBrick.textContent = bScore;
+        const cx = b.x + b.w/2, cy = b.y + b.h/2;
+        if(Math.abs(bBall.x - cx)/b.w > Math.abs(bBall.y - cy)/b.h) bBall.vx *= -1;
+        else bBall.vy *= -1;
+        break;
+      }
+    }
+    if(bBall.y - bBall.r > bc.height){
+      bLives--; lBrick.textContent = bLives;
+      if(bLives <= 0){
+        bRunning = false; bOver = true; rBrick.textContent = '再来一局'; drawBreakout(); return;
+      }
+      bBall.x = bc.width/2; bBall.y = bc.height - 46;
+      bBall.vx = BALL_V * 0.7; bBall.vy = -BALL_V;
+      bPaddle = (bc.width - PAD_W)/2;
+    }
+    if(bBricks.every(b => !b.alive)){
+      bRunning = false; bOver = true; rBrick.textContent = '再来一局'; drawBreakout(); return;
+    }
+    drawBreakout();
+    bRaf = requestAnimationFrame(stepBreakout);
+  }
+  function startBreakout(){
+    if(bRunning) return;
+    if(bOver) resetBreakout();
+    bRunning = true; rBrick.textContent = '暂停';
+    bRaf = requestAnimationFrame(stepBreakout);
+    bc.focus();
+  }
+  function pauseBreakout(){
+    bRunning = false;
+    if(bRaf) cancelAnimationFrame(bRaf);
+    bRaf = null;
+    rBrick.textContent = '继续';
+  }
+  rBrick.onclick = () => { if(bRunning) pauseBreakout(); else startBreakout(); };
+  function movePaddleTo(clientX){
+    const r = bc.getBoundingClientRect();
+    const x = (clientX - r.left) * (bc.width / r.width);
+    bPaddle = Math.max(0, Math.min(bc.width - PAD_W, x - PAD_W/2));
+    if(!bRunning) drawBreakout();
+  }
+  bc.addEventListener('pointerdown', e => { e.preventDefault(); movePaddleTo(e.clientX); });
+  bc.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' || e.buttons) movePaddleTo(e.clientX); });
+  bc.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); bPaddle = Math.max(0, bPaddle - 22); if(!bRunning) drawBreakout(); }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); bPaddle = Math.min(bc.width - PAD_W, bPaddle + 22); if(!bRunning) drawBreakout(); }
+    if(e.key === ' '){ e.preventDefault(); if(bRunning) pauseBreakout(); else startBreakout(); }
+  });
+  resetBreakout();
+
+  /* ===== 俄罗斯方块 ===== */
+  const tc = document.getElementById('tetrisCanvas');
+  const tctx = tc.getContext('2d');
+  const stEl = document.getElementById('stetris');
+  const ltEl = document.getElementById('ltetris');
+  const rTetris = document.getElementById('rtetris');
+  const TS = 20, TW = 10, TH = 20;
+  const TSHAPES = [
+    [[1,1,1,1]],
+    [[1,1],[1,1]],
+    [[0,1,0],[1,1,1]],
+    [[1,0,0],[1,1,1]],
+    [[0,0,1],[1,1,1]],
+    [[0,1,1],[1,1,0]],
+    [[1,1,0],[0,1,1]]
+  ];
+  const TCOLS = ['', '#7ea6ff', '#f2b978', '#c792ea', '#67e0b4', '#f26d6d', '#4fc3f7', '#e6c17a'];
+  let tBoard, tPiece, tScore = 0, tLines = 0, tOver = false, tTimer = null, tRunning = false;
+  let tSticky = false;
+  const tHint = document.querySelector('#gtetris .g-hint');
+  const tHintText = tHint.textContent;
+
+  function updateTHud(){
+    stEl.textContent = tScore;
+    ltEl.textContent = tLines;
+    const lab = document.getElementById('tlab2');
+    if(lab) lab.textContent = '消行';
+  }
+  function newTetris(){
+    tBoard = Array.from({length: TH}, () => Array(TW).fill(0));
+    tScore = 0; tLines = 0; tOver = false;
+    updateTHud();
+    spawnPiece();
+    drawTetris();
+  }
+  function spawnPiece(){
+    const i = Math.floor(Math.random() * TSHAPES.length);
+    const shape = TSHAPES[i].map(r => r.slice());
+    tPiece = {shape, ci: i+1, x: Math.floor((TW - shape[0].length)/2), y: 0};
+    if(collideT(shape, tPiece.x, tPiece.y)){
+      tOver = true; tRunning = false;
+      if(tTimer){ clearInterval(tTimer); tTimer = null; }
+      rTetris.textContent = '再来一局';
+    }
+  }
+  function collideT(shape, ox, oy){
+    for(let r=0;r<shape.length;r++) for(let c=0;c<shape[r].length;c++){
+      if(!shape[r][c]) continue;
+      const x = ox + c, y = oy + r;
+      if(x < 0 || x >= TW || y >= TH) return true;
+      if(y >= 0 && tBoard[y][x]) return true;
+    }
+    return false;
+  }
+  function drawTetris(){
+    tctx.fillStyle = '#12161d';
+    tctx.fillRect(0, 0, tc.width, tc.height);
+    for(let y=0;y<TH;y++) for(let x=0;x<TW;x++){
+      if(tBoard[y][x]){
+        tctx.fillStyle = TCOLS[tBoard[y][x]];
+        tctx.fillRect(x*TS + 1, y*TS + 1, TS - 2, TS - 2);
+      }
+    }
+    if(!tOver && tPiece){
+      tctx.fillStyle = TCOLS[tPiece.ci];
+      tPiece.shape.forEach((row, r) => row.forEach((v, c) => {
+        if(v) tctx.fillRect((tPiece.x + c)*TS + 1, (tPiece.y + r)*TS + 1, TS - 2, TS - 2);
+      }));
+    }
+    if(tOver) cvText(tctx, tc, '游戏结束 · 得分 ' + tScore, '点「再来一局」重新开始');
+  }
+  function mergeT(){
+    tPiece.shape.forEach((row, r) => row.forEach((v, c) => {
+      if(v && tPiece.y + r >= 0) tBoard[tPiece.y + r][tPiece.x + c] = tPiece.ci;
+    }));
+  }
+  function clearLines(){
+    let n = 0;
+    for(let r=TH-1;r>=0;r--){
+      if(tBoard[r].every(v => v)){
+        tBoard.splice(r, 1);
+        tBoard.unshift(Array(TW).fill(0));
+        n++; r++;
+      }
+    }
+    if(n){ tLines += n; tScore += n * 100; updateTHud(); }
+    return n;
+  }
+
+  /* --- 粘连模式：同色方块算一个整体，没支撑的整块下落 --- */
+  function findClusters(){
+    const seen = Array.from({length: TH}, () => Array(TW).fill(false));
+    const clusters = [];
+    for(let y=0;y<TH;y++) for(let x=0;x<TW;x++){
+      if(!tBoard[y][x] || seen[y][x]) continue;
+      const color = tBoard[y][x];
+      const stack = [[x,y]], cells = [];
+      seen[y][x] = true;
+      while(stack.length){
+        const [cx,cy] = stack.pop();
+        cells.push({x:cx, y:cy});
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => {
+          const nx = cx+dx, ny = cy+dy;
+          if(nx<0||nx>=TW||ny<0||ny>=TH) return;
+          if(seen[ny][nx] || tBoard[ny][nx] !== color) return;
+          seen[ny][nx] = true;
+          stack.push([nx,ny]);
+        });
+      }
+      clusters.push({color, cells});
+    }
+    return clusters;
+  }
+  function settleBoard(){
+    let guard = 0;
+    while(guard++ < 400){
+      const clusters = findClusters().sort((a,b) => {
+        const ma = Math.max(...a.cells.map(c => c.y));
+        const mb = Math.max(...b.cells.map(c => c.y));
+        return mb - ma;
+      });
+      let moved = false;
+      for(const cl of clusters){
+        // 同一块里的格子会一起下移，所以它们自己不算障碍
+        const inSet = new Set(cl.cells.map(c => c.y * TW + c.x));
+        let dist = Infinity;
+        for(const c of cl.cells){
+          let d = 0, y = c.y + 1;
+          while(y < TH){
+            const occ = tBoard[y][c.x];
+            if(occ && !inSet.has(y * TW + c.x)) break;
+            if(!occ) d++;
+            y++;
+          }
+          dist = Math.min(dist, d);
+        }
+        if(dist > 0 && dist < Infinity){
+          cl.cells.forEach(c => { tBoard[c.y][c.x] = 0; });
+          cl.cells.forEach(c => { c.y += dist; });
+          cl.cells.forEach(c => { tBoard[c.y][c.x] = cl.color; });
+          moved = true;
+        }
+      }
+      if(!moved) break;
+    }
+  }
+  function lockPiece(){
+    mergeT();
+    if(tSticky){
+      // 粘连模式：先做重力结算，满行照常消除，消完让上面的再落一遍
+      let g = 0;
+      while(g++ < 8){
+        settleBoard();
+        if(!clearLines()) break;
+        settleBoard();
+      }
+    } else {
+      clearLines();
+    }
+    spawnPiece();
+    drawTetris();
+  }
+  function tickTetris(){
+    if(tOver) return;
+    if(collideT(tPiece.shape, tPiece.x, tPiece.y + 1)){
+      lockPiece();
+    } else tPiece.y++;
+    drawTetris();
+  }
+  function moveT(dx){
+    if(tOver || collideT(tPiece.shape, tPiece.x + dx, tPiece.y)) return;
+    tPiece.x += dx; drawTetris();
+  }
+  function downT(){
+    if(tOver) return;
+    if(collideT(tPiece.shape, tPiece.x, tPiece.y + 1)){
+      lockPiece();
+    } else { tPiece.y++; drawTetris(); }
+  }
+  function rotT(){
+    if(tOver) return;
+    const s = tPiece.shape[0].map((_, i) => tPiece.shape.map(row => row[i]).reverse());
+    if(!collideT(s, tPiece.x, tPiece.y)){ tPiece.shape = s; drawTetris(); }
+  }
+  function startTetris(){
+    if(tRunning) return;
+    if(tOver) newTetris();
+    tRunning = true; rTetris.textContent = '暂停';
+    if(tTimer) clearInterval(tTimer);
+    tTimer = setInterval(() => { if(tRunning) tickTetris(); }, 520);
+    tc.focus();
+  }
+  function pauseTetris(){
+    tRunning = false;
+    if(tTimer){ clearInterval(tTimer); tTimer = null; }
+    rTetris.textContent = '继续';
+  }
+  rTetris.onclick = () => {
+    if(tRunning){ pauseTetris(); return; }
+    if(tOver){ newTetris(); startTetris(); return; }
+    startTetris();
+  };
+  // 经典 / 粘连 模式切换
+  const tModeBtns = [...document.querySelectorAll('#tmode .dbtn')];
+  tModeBtns.forEach(b => b.addEventListener('click', () => {
+    tSticky = b.dataset.mode === 'sticky';
+    tModeBtns.forEach(x => x.classList.toggle('on', x === b));
+    tHint.textContent = tSticky
+      ? '粘连模式：同色方块粘成一块，整块悬空才一起掉落；满行照常消除，消完上面的再落一遍'
+      : tHintText;
+    if(tRunning) pauseTetris();
+    newTetris();
+    rTetris.textContent = '开始';
+  }));
+  const TKEYS = {ArrowLeft:'left', ArrowRight:'right', ArrowDown:'down', ArrowUp:'rot', a:'left', d:'right', s:'down', w:'rot', A:'left', D:'right', S:'down', W:'rot'};
+  tc.addEventListener('keydown', e => {
+    const k = TKEYS[e.key];
+    if(!k) return;
+    e.preventDefault();
+    if(!tRunning && !tOver) startTetris();
+    if(k === 'left') moveT(-1);
+    else if(k === 'right') moveT(1);
+    else if(k === 'down') downT();
+    else rotT();
+  });
+  tc.addEventListener('click', () => tc.focus());
+  [...document.querySelectorAll('#dpadTetris button')].forEach(b => {
+    b.addEventListener('click', () => {
+      if(!tRunning && !tOver) startTetris();
+      const k = b.dataset.t;
+      if(k === 'left') moveT(-1);
+      else if(k === 'right') moveT(1);
+      else if(k === 'down') downT();
+      else rotT();
+    });
+  });
+  newTetris();
+
+  /* ===== 扫雷 ===== */
+  const sweepBoard = document.getElementById('boardSweep');
+  const sweepMinesEl = document.getElementById('sweepMines');
+  const flagBtn = document.getElementById('flagBtn');
+  const sweepHint = document.querySelector('#gsweep .g-hint');
+  const SW = 9, SMINE = 10;
+  const NUMCOL = ['', '#7ea6ff', '#67e0b4', '#f26d6d', '#c792ea', '#f2b978', '#4fc3f7', '#e7e9ee', '#98a1ad'];
+  let swMine = [], swOpen = [], swFlag = [], swDone = false, swFlagMode = false;
+  const sweepHintText = sweepHint.textContent;
+
+  function neighbors(i){
+    const r = Math.floor(i/SW), c = i % SW, out = [];
+    for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
+      if(!dr && !dc) continue;
+      const nr = r + dr, nc = c + dc;
+      if(nr>=0 && nr<SW && nc>=0 && nc<SW) out.push(nr*SW + nc);
+    }
+    return out;
+  }
+  function newSweep(){
+    swMine = Array(SW*SW).fill(false);
+    swOpen = Array(SW*SW).fill(false);
+    swFlag = Array(SW*SW).fill(false);
+    swDone = false; swFlagMode = false;
+    flagBtn.classList.remove('on');
+    sweepHint.textContent = sweepHintText;
+    let placed = 0;
+    while(placed < SMINE){
+      const i = Math.floor(Math.random() * SW * SW);
+      if(!swMine[i]){ swMine[i] = true; placed++; }
+    }
+    renderSweep();
+  }
+  function renderSweep(){
+    sweepBoard.innerHTML = '';
+    for(let i=0;i<SW*SW;i++){
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sweep-cell';
+      if(swOpen[i]){
+        b.classList.add('open');
+        if(swMine[i]){ b.classList.add('mine'); b.textContent = '✹'; }
+        else {
+          const n = neighbors(i).filter(j => swMine[j]).length;
+          if(n){ b.textContent = n; b.style.color = NUMCOL[n]; }
+        }
+      } else if(swFlag[i]){
+        b.classList.add('flag'); b.textContent = '🚩';
+      }
+      b.addEventListener('click', () => tapSweep(i));
+      sweepBoard.appendChild(b);
+    }
+    sweepMinesEl.textContent = SMINE - swFlag.filter(Boolean).length;
+  }
+  function openCell(i){
+    if(swOpen[i] || swFlag[i]) return;
+    swOpen[i] = true;
+    if(swMine[i]) return;
+    if(neighbors(i).filter(j => swMine[j]).length === 0){
+      neighbors(i).forEach(j => { if(!swOpen[j]) openCell(j); });
+    }
+  }
+  function tapSweep(i){
+    if(swDone) return;
+    if(swFlagMode){
+      if(!swOpen[i]){ swFlag[i] = !swFlag[i]; renderSweep(); }
+      return;
+    }
+    if(swFlag[i] || swOpen[i]) return;
+    if(swMine[i]){
+      swOpen[i] = true; swDone = true;
+      swMine.forEach((m, j) => { if(m) swOpen[j] = true; });
+      renderSweep();
+      sweepHint.textContent = '踩雷了，点「重开」再来一局';
+      return;
+    }
+    openCell(i);
+    renderSweep();
+    if(swOpen.filter(Boolean).length === SW*SW - SMINE){
+      swDone = true;
+      sweepHint.textContent = '🎉 全部排除，点「重开」再来一局';
+    }
+  }
+  flagBtn.addEventListener('click', () => {
+    swFlagMode = !swFlagMode;
+    flagBtn.classList.toggle('on', swFlagMode);
+  });
+  document.getElementById('rsweep').onclick = newSweep;
+  newSweep();
+
+  /* ===== 华容道 ===== */
+  const puzzleBoard = document.getElementById('board15');
+  const puzzleMovesEl = document.getElementById('puzzleMoves');
+  const puzzleHint = document.querySelector('#gpuzzle .g-hint');
+  const puzzleHintText = puzzleHint.textContent;
+  let pTiles = [], pMoves = 0, pDone = false;
+
+  function newPuzzle(){
+    pTiles = [];
+    for(let i=1;i<16;i++) pTiles.push(i);
+    pTiles.push(0);
+    // 用合法移动打乱，保证一定可解
+    for(let k=0;k<300;k++){
+      const blank = pTiles.indexOf(0);
+      const r = Math.floor(blank / 4), c = blank % 4;
+      const cand = [];
+      if(r > 0) cand.push(blank - 4);
+      if(r < 3) cand.push(blank + 4);
+      if(c > 0) cand.push(blank - 1);
+      if(c < 3) cand.push(blank + 1);
+      const pick = cand[Math.floor(Math.random() * cand.length)];
+      [pTiles[blank], pTiles[pick]] = [pTiles[pick], pTiles[blank]];
+    }
+    pMoves = 0; pDone = false;
+    puzzleMovesEl.textContent = 0;
+    puzzleHint.textContent = puzzleHintText;
+    renderPuzzle();
+  }
+  function renderPuzzle(){
+    puzzleBoard.innerHTML = '';
+    pTiles.forEach((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tile15' + (v ? '' : ' blank');
+      b.textContent = v || '';
+      b.addEventListener('click', () => slideTile(i));
+      puzzleBoard.appendChild(b);
+    });
+  }
+  function slideTile(i){
+    if(pDone) return;
+    const blank = pTiles.indexOf(0);
+    const r1 = Math.floor(i/4), c1 = i % 4, r2 = Math.floor(blank/4), c2 = blank % 4;
+    if(Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+    [pTiles[blank], pTiles[i]] = [pTiles[i], pTiles[blank]];
+    pMoves++; puzzleMovesEl.textContent = pMoves;
+    renderPuzzle();
+    if(pTiles.slice(0, 15).every((v, k) => v === k + 1)){
+      pDone = true;
+      puzzleHint.textContent = `🎉 拼好了，用了 ${pMoves} 步`;
+    }
+  }
+  document.getElementById('rpuzzle').onclick = newPuzzle;
+  newPuzzle();
+
+  /* ===== 切标签 ===== */
+  const pauses = {
+    gsnake: () => { if(running) pauseSnake(); },
+    gbreakout: () => { if(bRunning) pauseBreakout(); },
+    gtetris: () => { if(tRunning) pauseTetris(); }
+  };
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('on', x === t));
+    Object.keys(panels).forEach(k => {
+      panels[k].hidden = (k !== t.dataset.g);
+      if(k !== t.dataset.g && pauses[k]) pauses[k]();
+    });
+  }));
+})();
+</script>
+</body>
+</html>
